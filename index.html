@@ -104,7 +104,7 @@
             <div id="cashLabel" class="text-[11px] font-semibold uppercase tracking-wider text-white/70">
               TỔNG TIỀN HIỆN CÓ
             </div>
-            <div id="totalCashHero" class="text-3xl font-bold tracking-tight text-[#4ADE80] mt-0.5">0 đ</div>
+            <div id="totalCashHero" class="text-3xl font-bold tracking-tight text-[#34C759] mt-0.5">0 đ</div>
           </div>
           <span id="activeSheetTag" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/15 text-white">
             THỰC TẾ
@@ -114,7 +114,7 @@
         <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/15">
           <div>
             <div class="text-[11px] text-white/70">TỔNG NỢ</div>
-            <div id="totalDebtHero" class="text-base font-bold text-[#FF6961] mt-0.5">0 đ</div>
+            <div id="totalDebtHero" class="text-base font-bold text-[#FF453A] mt-0.5">0 đ</div>
           </div>
           <div class="text-right">
             <div class="text-[11px] text-white/70">CHÊNH LỆCH</div>
@@ -131,7 +131,7 @@
       </div>
 
       <div>
-        <div id="cashSectionTitle" class="px-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#248A3D]">
+        <div id="cashSectionTitle" class="px-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#007AFF]">
           Tiền Hiện Có
         </div>
         <div id="cashList" class="ios-card overflow-hidden"></div>
@@ -141,7 +141,8 @@
     <!-- TAB 2: BIỂU ĐỒ -->
     <section id="view-charts" class="tab-view hidden space-y-4">
       <div class="ios-card p-4">
-        <div class="text-sm font-bold mb-3">So Sánh Từng Hạng Mục</div>
+        <div class="text-sm font-bold mb-2">So Sánh Từng Hạng Mục</div>
+        <div id="chartLegend" class="flex flex-wrap gap-2 mb-3"></div>
         <div class="h-64">
           <canvas id="barChart"></canvas>
         </div>
@@ -157,7 +158,7 @@
     <!-- TAB 3: SỔ CHI TIẾT -->
     <section id="view-details" class="tab-view hidden space-y-3">
       <div class="flex items-center gap-2">
-        <input id="searchInput" type="search" placeholder="Tìm danh mục hoặc dòng..."
+        <input id="searchInput" type="search" placeholder="Tìm Nợ vay, Nợ NCC, Tiền mặt, Tiền TK hoặc dòng..."
           class="flex-1 ios-card px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#007AFF]" />
       </div>
       <div class="flex gap-2 overflow-x-auto pb-1">
@@ -230,6 +231,9 @@
     const THEME_KEY = "ios_cashflow_dark_v2";
     const CACHE_PREFIX = "ios_cashflow_sheet_cache_v2_";
 
+    const EXTRA_CASH_PALETTE = ["#5856D6", "#00C7BE", "#AF52DE", "#FF2D55", "#30B0C7", "#A2845E"];
+    const EXTRA_DEBT_PALETTE = ["#FF3B30", "#FF9500", "#D70015", "#C93400"];
+
     let currentSheet = localStorage.getItem(SHEET_KEY) || "THỰC TẾ";
     let currentFilter = "all";
     let searchKeyword = "";
@@ -241,6 +245,38 @@
 
     const syncStatus = document.getElementById("syncStatus");
     const apiUrlInput = document.getElementById("apiUrlInput");
+
+    function normalizeLabel(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // Quy chuẩn màu rõ ràng cho từng hạng mục cụ thể
+    function getCategoryColor(name, group, index = 0) {
+      const norm = normalizeLabel(name);
+
+      if (norm.includes("no vay") || norm === "vay") {
+        return "#FF3B30"; // Đỏ tươi iOS: Nợ vay
+      }
+      if (norm.includes("no ncc") || norm.includes("nha cung cap")) {
+        return "#FF9500"; // Cam iOS: Nợ NCC
+      }
+      if (norm.includes("tien tk") || norm.includes("tai khoan") || norm.includes("ngan hang")) {
+        return "#007AFF"; // Xanh dương iOS: Tiền TK
+      }
+      if (norm.includes("tien mat") || norm === "tien quy") {
+        return "#34C759"; // Xanh lá iOS: Tiền mặt
+      }
+
+      if (group === "debt") {
+        return EXTRA_DEBT_PALETTE[index % EXTRA_DEBT_PALETTE.length];
+      }
+      return EXTRA_CASH_PALETTE[index % EXTRA_CASH_PALETTE.length];
+    }
 
     function getActiveUrl() {
       const saved = (localStorage.getItem(URL_KEY) || "").trim();
@@ -331,9 +367,20 @@
       const entries = Object.values(ind);
       const labels = entries.map(item => item.name);
       const values = entries.map(item => Math.abs(Number(item.value || 0)));
-      const colors = entries.map(item => item.group === "debt" ? "#FF3B30" : "#34C759");
+      const colors = entries.map((item, idx) => getCategoryColor(item.name, item.group, idx));
       const isDark = document.body.classList.contains("dark-mode");
       const tickColor = isDark ? "#A1A1A6" : "#6E6E73";
+
+      const legendEl = document.getElementById("chartLegend");
+      legendEl.innerHTML = entries.map((item, idx) => {
+        const c = colors[idx];
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ios-pill">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color:${c}"></span>
+            <span>${item.name}</span>
+          </span>
+        `;
+      }).join("");
 
       const bCtx = document.getElementById("barChart").getContext("2d");
       if (barChart) barChart.destroy();
@@ -390,17 +437,20 @@
         return;
       }
 
-      container.innerHTML = filtered.map(t => {
+      container.innerHTML = filtered.map((t, idx) => {
         const isDebt = t.group === "Nợ";
         const amt = Number(t.amount || 0);
-        const colorClass = isDebt ? "text-[#FF3B30]" : (amt < 0 ? "text-[#FF9500]" : "text-[#248A3D]");
+        const colorHex = getCategoryColor(t.category, isDebt ? "debt" : "cash", idx);
         return `
           <div class="ios-hairline px-4 py-3 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-sm font-semibold">${t.category}</div>
-              <div class="text-[11px] text-[#6E6E73]">Dòng ${t.row} · ${t.group}</div>
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${colorHex}"></span>
+              <div class="truncate">
+                <div class="text-sm font-semibold truncate">${t.category}</div>
+                <div class="text-[11px] text-[#6E6E73]">Dòng ${t.row} · ${t.group}</div>
+              </div>
             </div>
-            <div class="text-sm font-bold ${colorClass}">${formatVND(amt)}</div>
+            <div class="text-sm font-bold shrink-0" style="color:${colorHex}">${formatVND(amt)}</div>
           </div>
         `;
       }).join("");
@@ -421,28 +471,40 @@
 
       const netEl = document.getElementById("netWorthHero");
       netEl.textContent = formatVND(netWorth);
-      netEl.className = "text-base font-bold mt-0.5 " + (netWorth < 0 ? "text-[#FF6961]" : "text-[#60A5FA]");
+      netEl.className = "text-base font-bold mt-0.5 " + (netWorth < 0 ? "text-[#FF453A]" : "text-[#64D2FF]");
 
       const items = Object.values(data.indicators || {});
       const debtItems = items.filter(i => i.group === "debt");
       const cashItems = items.filter(i => i.group !== "debt");
 
       document.getElementById("debtList").innerHTML = debtItems.length
-        ? debtItems.map(i => `
-            <div class="ios-hairline px-4 py-3.5 flex items-center justify-between">
-              <span class="text-sm font-semibold">${i.name}</span>
-              <span class="text-sm font-bold text-[#FF3B30]">${formatVND(i.value)}</span>
-            </div>
-          `).join("")
+        ? debtItems.map((i, idx) => {
+            const c = getCategoryColor(i.name, "debt", idx);
+            return `
+              <div class="ios-hairline px-4 py-3.5 flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2.5 text-sm font-semibold">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background-color:${c}"></span>
+                  <span>${i.name}</span>
+                </span>
+                <span class="text-sm font-bold" style="color:${c}">${formatVND(i.value)}</span>
+              </div>
+            `;
+          }).join("")
         : `<div class="p-4 text-xs text-[#6E6E73]">Không có cột nợ</div>`;
 
       document.getElementById("cashList").innerHTML = cashItems.length
-        ? cashItems.map(i => `
-            <div class="ios-hairline px-4 py-3.5 flex items-center justify-between">
-              <span class="text-sm font-semibold">${i.name}</span>
-              <span class="text-sm font-bold text-[#248A3D]">${formatVND(i.value)}</span>
-            </div>
-          `).join("")
+        ? cashItems.map((i, idx) => {
+            const c = getCategoryColor(i.name, "cash", idx);
+            return `
+              <div class="ios-hairline px-4 py-3.5 flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2.5 text-sm font-semibold">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background-color:${c}"></span>
+                  <span>${i.name}</span>
+                </span>
+                <span class="text-sm font-bold" style="color:${c}">${formatVND(i.value)}</span>
+              </div>
+            `;
+          }).join("")
         : `<div class="p-4 text-xs text-[#6E6E73]">Không có cột tiền</div>`;
 
       renderTransactions(data.transactions || []);
