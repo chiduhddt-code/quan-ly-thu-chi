@@ -2,9 +2,11 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dòng Tiền" />
   <title>Wallet & Dòng Tiền iOS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -16,6 +18,8 @@
       --sub-ios: #6E6E73;
       --sep-ios: rgba(60, 60, 67, 0.14);
       --pill-ios: rgba(118, 118, 128, 0.12);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     body.dark-mode {
       --bg-ios: #000000;
@@ -25,12 +29,24 @@
       --sep-ios: rgba(84, 84, 88, 0.36);
       --pill-ios: rgba(118, 118, 128, 0.24);
     }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
     body {
       background-color: var(--bg-ios);
       color: var(--text-ios);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      padding-bottom: 98px;
+      padding-bottom: calc(96px + var(--safe-bottom));
       -webkit-tap-highlight-color: transparent;
+    }
+    .ios-header {
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: 12px;
+    }
+    .ios-bottom-nav {
+      padding-bottom: calc(8px + var(--safe-bottom));
     }
     .ios-card {
       background-color: var(--card-ios);
@@ -52,10 +68,10 @@
     .glass-bar {
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background-color: rgba(242, 242, 247, 0.84);
+      background-color: rgba(242, 242, 247, 0.88);
     }
     body.dark-mode .glass-bar {
-      background-color: rgba(28, 28, 30, 0.84);
+      background-color: rgba(28, 28, 30, 0.88);
     }
     .ios-pill {
       background-color: var(--pill-ios);
@@ -64,16 +80,16 @@
 </head>
 <body>
   <!-- iOS Top Bar -->
-  <header class="sticky top-0 z-30 glass-bar border-b border-black/5">
-    <div class="max-w-3xl mx-auto px-4 pt-3 pb-3 space-y-3">
+  <header class="ios-header sticky top-0 z-30 glass-bar border-b border-black/5">
+    <div class="max-w-3xl mx-auto px-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
-        <div>
-          <div id="syncStatus" class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">
+        <div class="min-w-0">
+          <div id="syncStatus" class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] truncate">
             Đang đồng bộ...
           </div>
-          <h1 class="text-xl font-bold tracking-tight">Dòng Tiền</h1>
+          <h1 class="text-xl font-bold tracking-tight leading-tight">Dòng Tiền</h1>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <button id="refreshBtn" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white active:scale-95 transition">
             Làm mới
           </button>
@@ -203,8 +219,8 @@
   </main>
 
   <!-- Bottom iOS Tab Bar -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 glass-bar border-t border-black/5">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 py-2 text-[11px] font-medium">
+  <nav class="ios-bottom-nav fixed bottom-0 inset-x-0 z-30 glass-bar border-t border-black/5">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 pt-2 text-[11px] font-medium">
       <button data-tab="overview" class="nav-btn flex flex-col items-center gap-0.5 text-[#007AFF]">
         <span>💳</span>
         <span>Tổng quan</span>
@@ -255,21 +271,20 @@
         .trim();
     }
 
-    // Quy chuẩn màu rõ ràng cho từng hạng mục cụ thể
     function getCategoryColor(name, group, index = 0) {
       const norm = normalizeLabel(name);
 
       if (norm.includes("no vay") || norm === "vay") {
-        return "#FF3B30"; // Đỏ tươi iOS: Nợ vay
+        return "#FF3B30";
       }
       if (norm.includes("no ncc") || norm.includes("nha cung cap")) {
-        return "#FF9500"; // Cam iOS: Nợ NCC
+        return "#FF9500";
       }
       if (norm.includes("tien tk") || norm.includes("tai khoan") || norm.includes("ngan hang")) {
-        return "#007AFF"; // Xanh dương iOS: Tiền TK
+        return "#007AFF";
       }
       if (norm.includes("tien mat") || norm === "tien quy") {
-        return "#34C759"; // Xanh lá iOS: Tiền mặt
+        return "#34C759";
       }
 
       if (group === "debt") {
