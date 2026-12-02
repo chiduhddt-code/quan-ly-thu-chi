@@ -98,7 +98,6 @@
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
     <!-- TAB 1: TỔNG QUAN -->
     <section id="view-overview" class="tab-view space-y-4">
-      <!-- Apple Wallet Style Summary Card -->
       <div id="walletHero" class="wallet-card p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -124,7 +123,6 @@
         </div>
       </div>
 
-      <!-- Nhóm Nợ (Tô đỏ) -->
       <div>
         <div class="px-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF3B30]">
           Tổng Nợ
@@ -132,7 +130,6 @@
         <div id="debtList" class="ios-card overflow-hidden"></div>
       </div>
 
-      <!-- Nhóm Tiền / Dự kiến (Tô xanh) -->
       <div>
         <div id="cashSectionTitle" class="px-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#248A3D]">
           Tiền Hiện Có
@@ -227,17 +224,18 @@
   </nav>
 
   <script>
-    // Gắn sẵn link /exec của bạn vào đây để mở ở bất kỳ đâu cũng tự có sẵn link
     const DEFAULT_EXEC_URL = "https://script.google.com/macros/s/AKfycbzrdF9_C54fVh_hA_bN3oGKtn-gc01u8BTJghlflFmlfteUgjLXyBZ1nM3YrBKH90Eo/exec";
     const URL_KEY = "ios_cashflow_exec_url_v2";
     const SHEET_KEY = "ios_cashflow_active_sheet_v2";
     const THEME_KEY = "ios_cashflow_dark_v2";
+    const CACHE_PREFIX = "ios_cashflow_sheet_cache_v2_";
 
     let currentSheet = localStorage.getItem(SHEET_KEY) || "THỰC TẾ";
     let currentFilter = "all";
     let searchKeyword = "";
     let latestData = null;
     let timerId = null;
+    let activeRequestToken = 0;
     let barChart = null;
     let doughnutChart = null;
 
@@ -247,6 +245,24 @@
     function getActiveUrl() {
       const saved = (localStorage.getItem(URL_KEY) || "").trim();
       return saved || DEFAULT_EXEC_URL;
+    }
+
+    function getCachedSheet(sheetName) {
+      try {
+        const raw = localStorage.getItem(CACHE_PREFIX + sheetName);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setCachedSheet(sheetName, data) {
+      try {
+        localStorage.setItem(CACHE_PREFIX + sheetName, JSON.stringify({
+          ...data,
+          _savedAt: Date.now()
+        }));
+      } catch (e) {}
     }
 
     function formatVND(num) {
@@ -435,22 +451,41 @@
       syncStatus.textContent = `Cập nhật ${new Date().toLocaleTimeString("vi-VN")} · ${data.sheetName}`;
     }
 
-    async function syncNow() {
+    async function syncNow(preferCache = true) {
+      const targetSheet = currentSheet;
+      const token = ++activeRequestToken;
       const url = getActiveUrl();
       updateSheetButtons();
+
+      const cached = preferCache ? getCachedSheet(targetSheet) : null;
+      if (cached) {
+        renderAll(cached);
+        syncStatus.textContent = `Đang làm mới ${targetSheet}...`;
+      } else {
+        syncStatus.textContent = `Đang tải ${targetSheet}...`;
+      }
+
       try {
-        syncStatus.textContent = `Đang tải ${currentSheet}...`;
-        const data = await fetchJSONP(url, currentSheet);
-        renderAll(data);
+        const data = await fetchJSONP(url, targetSheet);
+        if (token !== activeRequestToken) return;
+        setCachedSheet(targetSheet, data);
+        if (currentSheet === targetSheet) {
+          renderAll(data);
+        }
       } catch (err) {
-        syncStatus.textContent = "Lỗi: " + err.message;
+        if (token !== activeRequestToken) return;
+        if (!cached && currentSheet === targetSheet) {
+          syncStatus.textContent = "Lỗi: " + err.message;
+        } else if (currentSheet === targetSheet) {
+          syncStatus.textContent = `Dùng bản lưu tạm · ${targetSheet}`;
+        }
       }
     }
 
     function restartTimer() {
       if (timerId) clearInterval(timerId);
       const ms = Number(document.getElementById("intervalSelect").value);
-      if (ms > 0) timerId = setInterval(syncNow, ms);
+      if (ms > 0) timerId = setInterval(() => syncNow(true), ms);
     }
 
     document.querySelectorAll(".sheet-btn").forEach(btn => {
@@ -458,7 +493,7 @@
         currentSheet = btn.dataset.sheet;
         localStorage.setItem(SHEET_KEY, currentSheet);
         updateSheetButtons();
-        syncNow();
+        syncNow(true);
       });
     });
 
@@ -493,17 +528,17 @@
       if (latestData) renderTransactions(latestData.transactions || []);
     });
 
-    document.getElementById("refreshBtn").addEventListener("click", syncNow);
+    document.getElementById("refreshBtn").addEventListener("click", () => syncNow(false));
     document.getElementById("saveUrlBtn").addEventListener("click", () => {
       const val = apiUrlInput.value.trim();
       localStorage.setItem(URL_KEY, val);
-      syncNow();
+      syncNow(false);
       restartTimer();
     });
     document.getElementById("resetDefaultUrlBtn").addEventListener("click", () => {
       localStorage.removeItem(URL_KEY);
       apiUrlInput.value = DEFAULT_EXEC_URL;
-      syncNow();
+      syncNow(false);
       restartTimer();
     });
     document.getElementById("intervalSelect").addEventListener("change", restartTimer);
@@ -511,14 +546,13 @@
       applyTheme(!document.body.classList.contains("dark-mode"));
     });
 
-    // Luôn điền sẵn link hiện tại (hoặc link mặc định)
     apiUrlInput.value = getActiveUrl();
     if (!localStorage.getItem(URL_KEY)) {
       localStorage.setItem(URL_KEY, DEFAULT_EXEC_URL);
     }
     if (localStorage.getItem(THEME_KEY) === "1") applyTheme(true);
     updateSheetButtons();
-    syncNow();
+    syncNow(true);
     restartTimer();
   </script>
 </body>
