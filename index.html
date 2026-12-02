@@ -16,7 +16,7 @@
       --sub-ios: #6E6E73;
       --sep-ios: rgba(60, 60, 67, 0.12);
     }
-    .dark body, body.dark-mode {
+    body.dark-mode {
       --bg-ios: #000000;
       --card-ios: #1C1C1E;
       --text-ios: #FFFFFF;
@@ -41,16 +41,15 @@
     .glass-bar {
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background-color: rgba(242, 242, 247, 0.82);
+      background-color: rgba(242, 242, 247, 0.85);
     }
     body.dark-mode .glass-bar {
-      background-color: rgba(28, 28, 30, 0.82);
+      background-color: rgba(28, 28, 30, 0.85);
     }
   </style>
 </head>
 <body>
-  <!-- Top iOS Header -->
-  <header class="sticky top-0 z-30 glass-bar border-b border-black/5 dark:border-white/10">
+  <header class="sticky top-0 z-30 glass-bar border-b border-black/5">
     <div class="max-w-3xl mx-auto px-4 pt-3 pb-3 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <div>
@@ -69,7 +68,6 @@
         </div>
       </div>
 
-      <!-- Segmented Tab Switcher: THỰC TẾ / HIỆN TẠI ( DỰ KIẾN ) -->
       <div class="grid grid-cols-2 p-1 rounded-2xl bg-black/5 gap-1">
         <button type="button" data-sheet="THỰC TẾ" class="sheet-btn py-2 rounded-xl text-xs font-semibold transition">
           THỰC TẾ
@@ -82,9 +80,7 @@
   </header>
 
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-    <!-- TAB 1: TỔNG QUAN -->
     <section id="view-overview" class="tab-view space-y-4">
-      <!-- Net Summary Hero Card -->
       <div class="ios-card p-5">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wide text-[#6E6E73]" id="cashLabel">
@@ -98,7 +94,7 @@
 
         <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-black/5">
           <div>
-            <div class="text-[11px] font-medium text-[#6E6E73]">TỔNG NỢ (TÔ ĐỎ)</div>
+            <div class="text-[11px] font-medium text-[#6E6E73]">TỔNG NỢ</div>
             <div id="totalDebtHero" class="text-base font-bold text-[#FF3B30] mt-0.5">0 đ</div>
           </div>
           <div class="text-right">
@@ -108,24 +104,21 @@
         </div>
       </div>
 
-      <!-- Nhóm cột tô đỏ: Tổng nợ -->
       <div>
         <div class="px-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF3B30]">
-          Tổng Nợ (Mục Tô Đỏ)
+          Tổng Nợ
         </div>
         <div id="debtList" class="ios-card overflow-hidden"></div>
       </div>
 
-      <!-- Nhóm cột tô xanh: Tiền hiện có / Dự kiến tiền công ty -->
       <div>
         <div class="px-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#248A3D]" id="cashSectionTitle">
-          Tiền Công Ty (Mục Tô Xanh)
+          Tiền Hiện Có
         </div>
         <div id="cashList" class="ios-card overflow-hidden"></div>
       </div>
     </section>
 
-    <!-- TAB 2: BIỂU ĐỒ -->
     <section id="view-charts" class="tab-view hidden space-y-4">
       <div class="ios-card p-4">
         <div class="text-sm font-bold mb-3">So Sánh Từng Hạng Mục</div>
@@ -141,7 +134,6 @@
       </div>
     </section>
 
-    <!-- TAB 3: SỔ CHI TIẾT (TỪ DÒNG 4 TRỞ ĐI) -->
     <section id="view-details" class="tab-view hidden space-y-3">
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white shrink-0">Tất cả</button>
@@ -151,7 +143,6 @@
       <div id="txList" class="ios-card overflow-hidden"></div>
     </section>
 
-    <!-- TAB 4: CÀI ĐẶT -->
     <section id="view-settings" class="tab-view hidden space-y-4">
       <div class="ios-card p-4 space-y-3">
         <div class="text-sm font-bold">Link Web App Google Apps Script (/exec)</div>
@@ -170,303 +161,4 @@
         <select id="intervalSelect" class="rounded-xl bg-black/5 px-3 py-2 text-xs font-semibold">
           <option value="5000">5 giây</option>
           <option value="10000" selected>10 giây</option>
-          <option value="30000">30 giây</option>
-          <option value="60000">60 giây</option>
-          <option value="0">Tắt</option>
-        </select>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom iOS Tab Bar -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 glass-bar border-t border-black/5">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 py-2 text-[11px] font-medium">
-      <button data-tab="overview" class="nav-btn flex flex-col items-center gap-0.5 text-[#007AFF]">
-        <span>🏠</span>
-        <span>Tổng quan</span>
-      </button>
-      <button data-tab="charts" class="nav-btn flex flex-col items-center gap-0.5 text-[#6E6E73]">
-        <span>📊</span>
-        <span>Biểu đồ</span>
-      </button>
-      <button data-tab="details" class="nav-btn flex flex-col items-center gap-0.5 text-[#6E6E73]">
-        <span>🧾</span>
-        <span>Chi tiết</span>
-      </button>
-      <button data-tab="settings" class="nav-btn flex flex-col items-center gap-0.5 text-[#6E6E73]">
-        <span>⚙️</span>
-        <span>Cài đặt</span>
-      </button>
-    </div>
-  </nav>
-
-  <script>
-    const URL_KEY = "ios_cashflow_exec_url_v1";
-    const SHEET_KEY = "ios_cashflow_active_sheet_v1";
-    const THEME_KEY = "ios_cashflow_dark_v1";
-
-    let currentSheet = localStorage.getItem(SHEET_KEY) || "THỰC TẾ";
-    let currentFilter = "all";
-    let latestData = null;
-    let timerId = null;
-    let barChart = null;
-    let doughnutChart = null;
-
-    const syncStatus = document.getElementById("syncStatus");
-    const apiUrlInput = document.getElementById("apiUrlInput");
-
-    function formatVND(num) {
-      const n = Number(num || 0);
-      const sign = n < 0 ? "-" : "";
-      return sign + Math.abs(Math.round(n)).toLocaleString("vi-VN") + " đ";
-    }
-
-    function applyTheme(isDark) {
-      document.body.classList.toggle("dark-mode", isDark);
-      localStorage.setItem(THEME_KEY, isDark ? "1" : "0");
-      if (latestData) renderCharts(latestData);
-    }
-
-    function updateSheetButtons() {
-      document.querySelectorAll(".sheet-btn").forEach(btn => {
-        const active = btn.dataset.sheet === currentSheet;
-        btn.className = active
-          ? "sheet-btn py-2 rounded-xl text-xs font-semibold bg-white text-black shadow-sm transition"
-          : "sheet-btn py-2 rounded-xl text-xs font-semibold text-[#6E6E73] transition";
-      });
-      const isForecast = currentSheet.includes("DỰ KIẾN");
-      document.getElementById("cashLabel").textContent = isForecast ? "DỰ KIẾN TIỀN CÔNG TY" : "TỔNG TIỀN HIỆN CÓ";
-      document.getElementById("cashSectionTitle").textContent = isForecast ? "Dự Kiến Tiền Công Ty (Mục Tô Xanh)" : "Tiền Hiện Có (Mục Tô Xanh)";
-      document.getElementById("activeSheetTag").textContent = isForecast ? "DỰ KIẾN" : "THỰC TẾ";
-    }
-
-    function fetchJSONP(baseUrl, sheetName) {
-      return new Promise((resolve, reject) => {
-        if (!baseUrl) {
-          reject(new Error("Chưa nhập link /exec ở tab Cài đặt"));
-          return;
-        }
-        const cb = "ios_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-        const sep = baseUrl.includes("?") ? "&" : "?";
-        const script = document.createElement("script");
-        script.src = `${baseUrl}${sep}callback=${cb}&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
-        script.async = true;
-
-        const timeout = setTimeout(() => {
-          cleanup();
-          reject(new Error("Quá thời gian phản hồi"));
-        }, 15000);
-
-        function cleanup() {
-          clearTimeout(timeout);
-          if (script.parentNode) script.parentNode.removeChild(script);
-          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
-        }
-
-        window[cb] = function (data) {
-          cleanup();
-          resolve(data);
-        };
-        script.onerror = function () {
-          cleanup();
-          reject(new Error("Không kết nối được link /exec"));
-        };
-        document.body.appendChild(script);
-      });
-    }
-
-    function renderCharts(data) {
-      const ind = data.indicators || {};
-      const entries = Object.values(ind);
-      const labels = entries.map(item => item.name);
-      const values = entries.map(item => Math.abs(Number(item.value || 0)));
-      const colors = entries.map(item => item.group === "debt" ? "#FF3B30" : "#34C759");
-      const isDark = document.body.classList.contains("dark-mode");
-      const tickColor = isDark ? "#A1A1A6" : "#6E6E73";
-
-      const bCtx = document.getElementById("barChart").getContext("2d");
-      if (barChart) barChart.destroy();
-      barChart = new Chart(bCtx, {
-        type: "bar",
-        data: {
-          labels,
-          datasets: [{ data: values, backgroundColor: colors, borderRadius: 8 }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { display: false } },
-            y: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: isDark ? "#2C2C2E" : "#E5E5EA" } }
-          }
-        }
-      });
-
-      const dCtx = document.getElementById("doughnutChart").getContext("2d");
-      if (doughnutChart) doughnutChart.destroy();
-      doughnutChart = new Chart(dCtx, {
-        type: "doughnut",
-        data: {
-          labels,
-          datasets: [{ data: values, backgroundColor: colors, borderWidth: 2 }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: "bottom", labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } } }
-        }
-      });
-    }
-
-    function renderTransactions(txs) {
-      const filtered = (txs || []).filter(t => {
-        if (currentFilter === "debt") return t.group === "Nợ";
-        if (currentFilter === "cash") return t.group !== "Nợ";
-        return true;
-      });
-
-      const container = document.getElementById("txList");
-      if (!filtered.length) {
-        container.innerHTML = `<div class="p-6 text-center text-xs text-[#6E6E73]">Không có khoản chi tiết nào.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(t => {
-        const isDebt = t.group === "Nợ";
-        const amt = Number(t.amount || 0);
-        const colorClass = isDebt ? "text-[#FF3B30]" : (amt < 0 ? "text-[#FF9500]" : "text-[#248A3D]");
-        return `
-          <div class="ios-hairline px-4 py-3 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-sm font-semibold">${t.category}</div>
-              <div class="text-[11px] text-[#6E6E73]">Dòng ${t.row} · ${t.group}</div>
-            </div>
-            <div class="text-sm font-bold ${colorClass}">${formatVND(amt)}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderAll(data) {
-      if (!data || data.ok === false) {
-        throw new Error(data?.error || "Lỗi dữ liệu từ sheet");
-      }
-      latestData = data;
-
-      const totalDebt = Number(data.summary?.totalDebt || 0);
-      const totalCash = Number(data.summary?.totalCash || 0);
-      const netWorth = Number(data.summary?.netWorth ?? (totalCash - totalDebt));
-
-      document.getElementById("totalCashHero").textContent = formatVND(totalCash);
-      document.getElementById("totalDebtHero").textContent = formatVND(totalDebt);
-
-      const netEl = document.getElementById("netWorthHero");
-      netEl.textContent = formatVND(netWorth);
-      netEl.className = "text-base font-bold mt-0.5 " + (netWorth < 0 ? "text-[#FF3B30]" : "text-[#007AFF]");
-
-      const items = Object.values(data.indicators || {});
-      const debtItems = items.filter(i => i.group === "debt");
-      const cashItems = items.filter(i => i.group !== "debt");
-
-      document.getElementById("debtList").innerHTML = debtItems.length
-        ? debtItems.map(i => `
-            <div class="ios-hairline px-4 py-3.5 flex items-center justify-between">
-              <span class="text-sm font-semibold">${i.name}</span>
-              <span class="text-sm font-bold text-[#FF3B30]">${formatVND(i.value)}</span>
-            </div>
-          `).join("")
-        : `<div class="p-4 text-xs text-[#6E6E73]">Không có cột nợ</div>`;
-
-      document.getElementById("cashList").innerHTML = cashItems.length
-        ? cashItems.map(i => `
-            <div class="ios-hairline px-4 py-3.5 flex items-center justify-between">
-              <span class="text-sm font-semibold">${i.name}</span>
-              <span class="text-sm font-bold text-[#248A3D]">${formatVND(i.value)}</span>
-            </div>
-          `).join("")
-        : `<div class="p-4 text-xs text-[#6E6E73]">Không có cột tiền</div>`;
-
-      renderTransactions(data.transactions || []);
-      renderCharts(data);
-
-      syncStatus.textContent = `Cập nhật ${new Date().toLocaleTimeString("vi-VN")} · ${data.sheetName}`;
-    }
-
-    async function syncNow() {
-      const url = (localStorage.getItem(URL_KEY) || "").trim();
-      updateSheetButtons();
-      if (!url) {
-        syncStatus.textContent = "Chưa cấu hình link /exec";
-        return;
-      }
-      try {
-        syncStatus.textContent = `Đang tải ${currentSheet}...`;
-        const data = await fetchJSONP(url, currentSheet);
-        renderAll(data);
-      } catch (err) {
-        syncStatus.textContent = "Lỗi: " + err.message;
-      }
-    }
-
-    function restartTimer() {
-      if (timerId) clearInterval(timerId);
-      const ms = Number(document.getElementById("intervalSelect").value);
-      if (ms > 0) timerId = setInterval(syncNow, ms);
-    }
-
-    document.querySelectorAll(".sheet-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentSheet = btn.dataset.sheet;
-        localStorage.setItem(SHEET_KEY, currentSheet);
-        updateSheetButtons();
-        syncNow();
-      });
-    });
-
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
-        document.getElementById("view-" + target).classList.remove("hidden");
-        document.querySelectorAll(".nav-btn").forEach(b => {
-          b.className = b.dataset.tab === target
-            ? "nav-btn flex flex-col items-center gap-0.5 text-[#007AFF]"
-            : "nav-btn flex flex-col items-center gap-0.5 text-[#6E6E73]";
-        });
-        if (target === "charts" && latestData) renderCharts(latestData);
-      });
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.className = b.dataset.filter === currentFilter
-            ? "filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white shrink-0"
-            : "filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-black/5 shrink-0";
-        });
-        if (latestData) renderTransactions(latestData.transactions || []);
-      });
-    });
-
-    document.getElementById("refreshBtn").addEventListener("click", syncNow);
-    document.getElementById("saveUrlBtn").addEventListener("click", () => {
-      localStorage.setItem(URL_KEY, apiUrlInput.value.trim());
-      syncNow();
-      restartTimer();
-    });
-    document.getElementById("intervalSelect").addEventListener("change", restartTimer);
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      applyTheme(!document.body.classList.contains("dark-mode"));
-    });
-
-    const savedUrl = localStorage.getItem(URL_KEY) || "";
-    if (savedUrl) apiUrlInput.value = savedUrl;
-    if (localStorage.getItem(THEME_KEY) === "1") applyTheme(true);
-    updateSheetButtons();
-    syncNow();
-    restartTimer();
-  </script>
-</body>
-</html>
+          <option value="30000">30
