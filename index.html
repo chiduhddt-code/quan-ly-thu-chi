@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Dòng Tiền" />
-  <title>Wallet & Dòng Tiền iOS</title>
+  <title>Wallet & Dòng Tiền iOS + AI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -62,6 +62,12 @@
     .wallet-card.forecast-mode {
       background: linear-gradient(135deg, #0F2942 0%, #163A5F 55%, #0B192C 100%);
     }
+    .ai-hero-card {
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 55%, #0F172A 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(49, 46, 129, 0.24);
+    }
     .ios-hairline + .ios-hairline {
       border-top: 1px solid var(--sep-ios);
     }
@@ -76,6 +82,10 @@
     .ios-pill {
       background-color: var(--pill-ios);
     }
+    .ai-markdown p { margin-bottom: 0.65rem; line-height: 1.55; }
+    .ai-markdown ul { list-style: disc; padding-left: 1.2rem; margin-bottom: 0.65rem; }
+    .ai-markdown li { margin-bottom: 0.35rem; line-height: 1.5; }
+    .ai-markdown h3, .ai-markdown strong { font-weight: 700; }
   </style>
 </head>
 <body>
@@ -139,6 +149,31 @@
         </div>
       </div>
 
+      <!-- LỚP 1: THANH CẢNH BÁO RỦI RO ĐỊNH LƯỢNG TỰ ĐỘNG -->
+      <div id="riskBannerCard" class="ios-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="riskDot" class="w-3 h-3 rounded-full bg-[#34C759]"></span>
+            <span class="text-xs font-bold uppercase tracking-wider">Chỉ Số Rủi Ro Dòng Tiền</span>
+          </div>
+          <span id="riskBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#34C759]/15 text-[#248A3D]">
+            Đang đo...
+          </span>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-black/10 overflow-hidden">
+          <div id="riskProgressBar" class="h-full rounded-full bg-[#34C759] transition-all duration-500" style="width: 20%"></div>
+        </div>
+
+        <p id="riskQuickSummary" class="text-xs text-[#6E6E73] leading-relaxed">
+          Đang tính toán tỷ lệ thanh khoản và áp lực công nợ...
+        </p>
+
+        <button id="jumpToAiBtn" type="button" class="w-full py-2 rounded-xl bg-[#5856D6]/12 text-[#5856D6] text-xs font-bold active:scale-[0.99] transition">
+          🤖 Mở Trợ Lý AI Phân Tích & Tư Vấn Chi Tiết →
+        </button>
+      </div>
+
       <div>
         <div class="px-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF3B30]">
           Tổng Nợ
@@ -186,7 +221,69 @@
       <div id="txList" class="ios-card overflow-hidden"></div>
     </section>
 
-    <!-- TAB 4: CÀI ĐẶT -->
+    <!-- TAB 4: LỚP 2 - TRỢ LÝ AI QUẢN TRỊ RỦI RO DÒNG TIỀN -->
+    <section id="view-ai" class="tab-view hidden space-y-4">
+      <div class="ai-hero-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-indigo-200">
+              GEMINI CFO ADVISOR
+            </div>
+            <h2 class="text-lg font-bold mt-0.5">Quản Trị Rủi Ro Dòng Tiền</h2>
+          </div>
+          <span id="aiKeyBadge" class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/15 text-white">
+            Đang kiểm tra Key...
+          </span>
+        </div>
+        <p class="text-xs text-indigo-100/85 leading-relaxed">
+          AI đối chiếu đồng thời 2 tab <b>THỰC TẾ</b> và <b>HIỆN TẠI (DỰ KIẾN)</b> để phát hiện nghẽn vốn, áp lực nợ và đề xuất hành động ưu tiên.
+        </p>
+        <button id="runAiFullBtn" type="button" class="w-full py-2.5 rounded-xl bg-white text-indigo-950 text-xs font-bold active:scale-[0.99] transition">
+          ✨ Phân Tích Rủi Ro Toàn Diện Ngay
+        </button>
+      </div>
+
+      <!-- Gợi ý câu hỏi tình huống nhanh -->
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button type="button" data-prompt="Nếu tuần này nhập thêm 50 triệu hàng và chạy Ads 3 triệu/ngày thì dòng tiền thực tế có chịu nổi không?"
+          class="quick-ai-prompt px-3 py-1.5 rounded-full text-[11px] font-semibold ios-pill shrink-0">
+          📦 Nhập 50tr hàng + Ads 3tr/ngày?
+        </button>
+        <button type="button" data-prompt="Nên ưu tiên trả Nợ NCC hay Nợ vay trước dựa trên lượng tiền mặt và tiền TK hiện tại?"
+          class="quick-ai-prompt px-3 py-1.5 rounded-full text-[11px] font-semibold ios-pill shrink-0">
+          💳 Ưu tiên trả nợ nào trước?
+        </button>
+        <button type="button" data-prompt="Vốn đang bị kẹt nhiều nhất ở khâu nào giữa Thực tế và Dự kiến? Làm sao rút ngắn vòng quay?"
+          class="quick-ai-prompt px-3 py-1.5 rounded-full text-[11px] font-semibold ios-pill shrink-0">
+          🔄 Kẹt vốn ở đâu?
+        </button>
+      </div>
+
+      <!-- Khung nhập câu hỏi tình huống tùy ý -->
+      <div class="ios-card p-3.5 space-y-2.5">
+        <div class="text-xs font-bold">Hỏi tình huống dòng tiền cụ thể</div>
+        <div class="flex gap-2">
+          <input id="aiQuestionInput" type="text" placeholder="Ví dụ: Tuần tới chi 40tr trả NCC có bị hụt tiền chạy Ads không?"
+            class="flex-1 rounded-xl ios-pill px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#5856D6]" />
+          <button id="askAiBtn" type="button" class="px-4 py-2 rounded-xl bg-[#5856D6] text-white text-xs font-bold shrink-0 active:scale-95 transition">
+            Hỏi AI
+          </button>
+        </div>
+      </div>
+
+      <!-- Kết quả tư vấn AI -->
+      <div class="ios-card p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#5856D6]">Báo Cáo Tư Vấn Từ Gemini</span>
+          <span id="aiTimestamp" class="text-[10px] text-[#6E6E73]"></span>
+        </div>
+        <div id="aiResultBox" class="ai-markdown text-xs leading-relaxed pt-1">
+          Bấm <b>"Phân Tích Rủi Ro Toàn Diện Ngay"</b> hoặc chọn một câu hỏi tình huống phía trên để AI đọc số liệu từ Google Sheets và tư vấn.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CÀI ĐẶT -->
     <section id="view-settings" class="tab-view hidden space-y-4">
       <div class="ios-card p-4 space-y-3">
         <div class="flex items-center justify-between">
@@ -200,6 +297,22 @@
         <button id="saveUrlBtn" class="w-full py-2.5 rounded-xl bg-[#007AFF] text-white text-sm font-semibold active:scale-[0.99] transition">
           Lưu Link & Tải Lại
         </button>
+      </div>
+
+      <!-- Cấu hình Gemini API Key (lưu bảo mật vào Apps Script Properties) -->
+      <div class="ios-card p-4 space-y-3">
+        <div>
+          <div class="text-sm font-bold">Gemini API Key của bạn</div>
+          <div class="text-xs text-[#6E6E73] mt-0.5">
+            Key được gửi sang Google Apps Script và lưu kín trong Script Properties (không lộ công khai trên GitHub).
+          </div>
+        </div>
+        <input id="geminiKeyInput" type="password" placeholder="AIzaSy..."
+          class="w-full rounded-xl border border-black/10 ios-pill px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#5856D6]" />
+        <button id="saveGeminiKeyBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#5856D6] text-white text-sm font-semibold active:scale-[0.99] transition">
+          Lưu Gemini API Key Vào Apps Script
+        </button>
+        <div id="geminiKeyStatus" class="text-xs text-[#6E6E73]"></div>
       </div>
 
       <div class="ios-card p-4 flex items-center justify-between">
@@ -218,9 +331,9 @@
     </section>
   </main>
 
-  <!-- Bottom iOS Tab Bar -->
+  <!-- Bottom iOS Tab Bar (5 tabs) -->
   <nav class="ios-bottom-nav fixed bottom-0 inset-x-0 z-30 glass-bar border-t border-black/5">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 pt-2 text-[11px] font-medium">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 pt-2 text-[10px] font-medium">
       <button data-tab="overview" class="nav-btn flex flex-col items-center gap-0.5 text-[#007AFF]">
         <span>💳</span>
         <span>Tổng quan</span>
@@ -233,6 +346,10 @@
         <span>🧾</span>
         <span>Chi tiết</span>
       </button>
+      <button data-tab="ai" class="nav-btn flex flex-col items-center gap-0.5 text-[#6E6E73]">
+        <span>🤖</span>
+        <span>Trợ lý AI</span>
+      </button>
       <button data-tab="settings" class="nav-btn flex flex-col items-center gap-0.5 text-[#6E6E73]">
         <span>⚙️</span>
         <span>Cài đặt</span>
@@ -242,10 +359,11 @@
 
   <script>
     const DEFAULT_EXEC_URL = "https://script.google.com/macros/s/AKfycbzrdF9_C54fVh_hA_bN3oGKtn-gc01u8BTJghlflFmlfteUgjLXyBZ1nM3YrBKH90Eo/exec";
-    const URL_KEY = "ios_cashflow_exec_url_v2";
-    const SHEET_KEY = "ios_cashflow_active_sheet_v2";
-    const THEME_KEY = "ios_cashflow_dark_v2";
-    const CACHE_PREFIX = "ios_cashflow_sheet_cache_v2_";
+    const URL_KEY = "ios_cashflow_exec_url_v3";
+    const SHEET_KEY = "ios_cashflow_active_sheet_v3";
+    const THEME_KEY = "ios_cashflow_dark_v3";
+    const CACHE_PREFIX = "ios_cashflow_sheet_cache_v3_";
+    const AI_CACHE_KEY = "ios_cashflow_ai_last_v3";
 
     const EXTRA_CASH_PALETTE = ["#5856D6", "#00C7BE", "#AF52DE", "#FF2D55", "#30B0C7", "#A2845E"];
     const EXTRA_DEBT_PALETTE = ["#FF3B30", "#FF9500", "#D70015", "#C93400"];
@@ -273,23 +391,11 @@
 
     function getCategoryColor(name, group, index = 0) {
       const norm = normalizeLabel(name);
-
-      if (norm.includes("no vay") || norm === "vay") {
-        return "#FF3B30";
-      }
-      if (norm.includes("no ncc") || norm.includes("nha cung cap")) {
-        return "#FF9500";
-      }
-      if (norm.includes("tien tk") || norm.includes("tai khoan") || norm.includes("ngan hang")) {
-        return "#007AFF";
-      }
-      if (norm.includes("tien mat") || norm === "tien quy") {
-        return "#34C759";
-      }
-
-      if (group === "debt") {
-        return EXTRA_DEBT_PALETTE[index % EXTRA_DEBT_PALETTE.length];
-      }
+      if (norm.includes("no vay") || norm === "vay") return "#FF3B30";
+      if (norm.includes("no ncc") || norm.includes("nha cung cap")) return "#FF9500";
+      if (norm.includes("tien tk") || norm.includes("tai khoan") || norm.includes("ngan hang")) return "#007AFF";
+      if (norm.includes("tien mat") || norm === "tien quy") return "#34C759";
+      if (group === "debt") return EXTRA_DEBT_PALETTE[index % EXTRA_DEBT_PALETTE.length];
       return EXTRA_CASH_PALETTE[index % EXTRA_CASH_PALETTE.length];
     }
 
@@ -328,6 +434,17 @@
       if (latestData) renderCharts(latestData);
     }
 
+    function switchTab(target) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+      document.getElementById("view-" + target).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.className = b.dataset.tab === target
+          ? "nav-btn flex flex-col items-center gap-0.5 text-[#007AFF]"
+          : "nav-btn flex flex-col items-center gap-0.5 text-[#6E6E73]";
+      });
+      if (target === "charts" && latestData) renderCharts(latestData);
+    }
+
     function updateSheetButtons() {
       document.querySelectorAll(".sheet-btn").forEach(btn => {
         const active = btn.dataset.sheet === currentSheet;
@@ -342,22 +459,28 @@
       document.getElementById("activeSheetTag").textContent = isForecast ? "DỰ KIẾN" : "THỰC TẾ";
     }
 
-    function fetchJSONP(baseUrl, sheetName) {
+    function callAppsScriptJSONP(baseUrl, queryParams = {}, timeoutMs = 20000) {
       return new Promise((resolve, reject) => {
         if (!baseUrl) {
           reject(new Error("Chưa cấu hình link /exec"));
           return;
         }
         const cb = "ios_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-        const sep = baseUrl.includes("?") ? "&" : "?";
+        const urlObj = new URL(baseUrl);
+        urlObj.searchParams.set("callback", cb);
+        urlObj.searchParams.set("_t", String(Date.now()));
+        Object.entries(queryParams).forEach(([k, v]) => {
+          if (v !== undefined && v !== null) urlObj.searchParams.set(k, String(v));
+        });
+
         const script = document.createElement("script");
-        script.src = `${baseUrl}${sep}callback=${cb}&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
+        script.src = urlObj.toString();
         script.async = true;
 
         const timeout = setTimeout(() => {
           cleanup();
           reject(new Error("Quá thời gian phản hồi"));
-        }, 15000);
+        }, timeoutMs);
 
         function cleanup() {
           clearTimeout(timeout);
@@ -375,6 +498,71 @@
         };
         document.body.appendChild(script);
       });
+    }
+
+    // LỚP 1: Tính điểm rủi ro thanh khoản tự động ngay trên app
+    function evaluateQuantitativeRisk(data) {
+      const totalCash = Number(data.summary?.totalCash || 0);
+      const totalDebt = Number(data.summary?.totalDebt || 0);
+      const net = totalCash - totalDebt;
+      const items = Object.values(data.indicators || {});
+
+      let liquidCash = 0;
+      let debtNcc = 0;
+      let debtLoan = 0;
+
+      items.forEach(item => {
+        const norm = normalizeLabel(item.name);
+        const val = Number(item.value || 0);
+        if (norm.includes("tien mat") || norm.includes("tien tk") || norm.includes("tai khoan")) {
+          liquidCash += val;
+        }
+        if (norm.includes("no ncc")) debtNcc += val;
+        if (norm.includes("no vay") || norm === "vay") debtLoan += val;
+      });
+
+      const effectiveCash = liquidCash > 0 ? liquidCash : totalCash;
+      const ratio = totalDebt > 0 ? (effectiveCash / totalDebt) : 2.5;
+
+      let riskScore = 20;
+      let levelText = "AN TOÀN";
+      let colorHex = "#34C759";
+      let badgeBg = "rgba(52, 199, 89, 0.15)";
+      let message = "";
+
+      if (totalDebt === 0 && totalCash > 0) {
+        riskScore = 12;
+        levelText = "RẤT AN TOÀN";
+        message = `Chưa ghi nhận áp lực nợ. Tiền hiện có (${formatVND(totalCash)}) sẵn sàng cho nhập hàng và chạy Ads.`;
+      } else if (net < 0 || ratio < 0.6) {
+        riskScore = 85;
+        levelText = "NGUY HIỂM";
+        colorHex = "#FF3B30";
+        badgeBg = "rgba(255, 59, 48, 0.15)";
+        message = `Tiền thanh khoản (${formatVND(effectiveCash)}) chỉ phủ được ${Math.round(ratio * 100)}% tổng nợ (${formatVND(totalDebt)}). Cần siết chi và thu hồi dòng tiền ngay.`;
+      } else if (ratio < 1.15) {
+        riskScore = 55;
+        levelText = "CẢNH BÁO";
+        colorHex = "#FF9500";
+        badgeBg = "rgba(255, 149, 0, 0.15)";
+        message = `Tỷ lệ tiền/nợ ở mức sát ngưỡng (${Math.round(ratio * 100)}%). Nợ NCC: ${formatVND(debtNcc)}, Nợ vay: ${formatVND(debtLoan)} — cần cân đối trước khi nhập lô mới.`;
+      } else {
+        riskScore = 25;
+        levelText = "AN TOÀN";
+        message = `Tiền khả dụng phủ ${Math.round(ratio * 100)}% tổng nợ (chênh lệch dương ${formatVND(net)}). Dòng tiền đủ sức xoay vòng.`;
+      }
+
+      document.getElementById("riskDot").style.backgroundColor = colorHex;
+      const badge = document.getElementById("riskBadge");
+      badge.textContent = `${levelText} (${riskScore}/100)`;
+      badge.style.color = colorHex;
+      badge.style.backgroundColor = badgeBg;
+
+      const bar = document.getElementById("riskProgressBar");
+      bar.style.width = `${riskScore}%`;
+      bar.style.backgroundColor = colorHex;
+
+      document.getElementById("riskQuickSummary").textContent = message;
     }
 
     function renderCharts(data) {
@@ -488,6 +676,8 @@
       netEl.textContent = formatVND(netWorth);
       netEl.className = "text-base font-bold mt-0.5 " + (netWorth < 0 ? "text-[#FF453A]" : "text-[#64D2FF]");
 
+      evaluateQuantitativeRisk(data);
+
       const items = Object.values(data.indicators || {});
       const debtItems = items.filter(i => i.group === "debt");
       const cashItems = items.filter(i => i.group !== "debt");
@@ -522,10 +712,66 @@
           }).join("")
         : `<div class="p-4 text-xs text-[#6E6E73]">Không có cột tiền</div>`;
 
+      const aiBadge = document.getElementById("aiKeyBadge");
+      if (data.hasGeminiKey) {
+        aiBadge.textContent = "Đã gắn Gemini Key";
+        aiBadge.className = "text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#34C759]/25 text-[#4ADE80]";
+      } else {
+        aiBadge.textContent = "Chưa gắn Key";
+        aiBadge.className = "text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#FF9500]/25 text-[#FBBF24]";
+      }
+
       renderTransactions(data.transactions || []);
       renderCharts(data);
 
       syncStatus.textContent = `Cập nhật ${new Date().toLocaleTimeString("vi-VN")} · ${data.sheetName}`;
+    }
+
+    function formatBasicMarkdown(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/^###\s+(.+)$/gm, "<h3 class='text-sm mt-3 mb-1 text-[#5856D6]'>$1</h3>")
+        .replace(/^##\s+(.+)$/gm, "<h3 class='text-sm mt-3 mb-1 text-[#5856D6]'>$1</h3>")
+        .replace(/^\*\s+(.+)$/gm, "<li>$1</li>")
+        .replace(/^-\s+(.+)$/gm, "<li>$1</li>")
+        .replace(/\n{2,}/g, "</p><p>")
+        .replace(/\n/g, "<br/>");
+    }
+
+    // LỚP 2: Gọi Gemini API qua Apps Script để phân tích & tư vấn
+    async function requestAiAdvice(customQuestion = "") {
+      const url = getActiveUrl();
+      const resultBox = document.getElementById("aiResultBox");
+      const timeBox = document.getElementById("aiTimestamp");
+
+      resultBox.innerHTML = `<div class="py-4 text-center text-xs text-[#5856D6] font-semibold animate-pulse">🤖 Gemini đang đọc 2 tab Thực tế & Dự kiến để phân tích rủi ro...</div>`;
+      timeBox.textContent = "";
+
+      try {
+        const res = await callAppsScriptJSONP(url, {
+          action: "ai_advice",
+          question: customQuestion
+        }, 45000);
+
+        if (!res || res.ok === false) {
+          throw new Error(res?.error || "Không nhận được phản hồi từ AI");
+        }
+
+        const html = `<p>${formatBasicMarkdown(res.advice)}</p>`;
+        resultBox.innerHTML = html;
+        const ts = new Date().toLocaleTimeString("vi-VN");
+        timeBox.textContent = `Phân tích lúc ${ts}`;
+
+        localStorage.setItem(AI_CACHE_KEY, JSON.stringify({
+          html,
+          ts
+        }));
+      } catch (err) {
+        resultBox.innerHTML = `<div class="p-3 rounded-xl bg-[#FF3B30]/10 text-[#FF3B30] text-xs font-medium">${err.message}</div>`;
+      }
     }
 
     async function syncNow(preferCache = true) {
@@ -543,7 +789,7 @@
       }
 
       try {
-        const data = await fetchJSONP(url, targetSheet);
+        const data = await callAppsScriptJSONP(url, { sheet: targetSheet }, 15000);
         if (token !== activeRequestToken) return;
         setCachedSheet(targetSheet, data);
         if (currentSheet === targetSheet) {
@@ -575,17 +821,45 @@
     });
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("jumpToAiBtn").addEventListener("click", () => switchTab("ai"));
+    document.getElementById("runAiFullBtn").addEventListener("click", () => requestAiAdvice(""));
+
+    document.getElementById("askAiBtn").addEventListener("click", () => {
+      const q = document.getElementById("aiQuestionInput").value.trim();
+      requestAiAdvice(q);
+    });
+
+    document.querySelectorAll(".quick-ai-prompt").forEach(btn => {
       btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
-        document.getElementById("view-" + target).classList.remove("hidden");
-        document.querySelectorAll(".nav-btn").forEach(b => {
-          b.className = b.dataset.tab === target
-            ? "nav-btn flex flex-col items-center gap-0.5 text-[#007AFF]"
-            : "nav-btn flex flex-col items-center gap-0.5 text-[#6E6E73]";
-        });
-        if (target === "charts" && latestData) renderCharts(latestData);
+        const q = btn.dataset.prompt || "";
+        document.getElementById("aiQuestionInput").value = q;
+        requestAiAdvice(q);
       });
+    });
+
+    document.getElementById("saveGeminiKeyBtn").addEventListener("click", async () => {
+      const keyVal = document.getElementById("geminiKeyInput").value.trim();
+      const statusEl = document.getElementById("geminiKeyStatus");
+      if (!keyVal) {
+        statusEl.textContent = "Vui lòng dán Gemini API Key (bắt đầu bằng AIza...).";
+        return;
+      }
+      statusEl.textContent = "Đang lưu key vào Google Apps Script...";
+      try {
+        const res = await callAppsScriptJSONP(getActiveUrl(), {
+          action: "save_key",
+          key: keyVal
+        }, 15000);
+        if (!res || res.ok === false) throw new Error(res?.error || "Lưu thất bại");
+        document.getElementById("geminiKeyInput").value = "";
+        statusEl.textContent = "✅ " + res.message;
+        syncNow(false);
+      } catch (err) {
+        statusEl.textContent = "❌ " + err.message;
+      }
     });
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -622,6 +896,15 @@
     document.getElementById("themeBtn").addEventListener("click", () => {
       applyTheme(!document.body.classList.contains("dark-mode"));
     });
+
+    // Khôi phục báo cáo AI gần nhất nếu có
+    try {
+      const savedAi = JSON.parse(localStorage.getItem(AI_CACHE_KEY) || "null");
+      if (savedAi && savedAi.html) {
+        document.getElementById("aiResultBox").innerHTML = savedAi.html;
+        document.getElementById("aiTimestamp").textContent = `Bản lưu lúc ${savedAi.ts}`;
+      }
+    } catch (e) {}
 
     apiUrlInput.value = getActiveUrl();
     if (!localStorage.getItem(URL_KEY)) {
