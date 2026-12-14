@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -7,32 +7,60 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Dòng Tiền" />
-  <title>Dòng Tiền & Rủi Ro AI • iOS Liquid Glass</title>
+  <title>Dòng Tiền &amp; Rủi Ro AI • AdsFlow Glass</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --text-primary: #111827;
-      --text-secondary: #64748B;
-      --glass-surface: rgba(255, 255, 255, 0.72);
-      --glass-surface-strong: rgba(255, 255, 255, 0.86);
-      --glass-border: rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 10px 30px rgba(31, 38, 135, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --pill-surface: rgba(241, 245, 249, 0.85);
-      --sep-line: rgba(148, 163, 184, 0.18);
+      --bg: #f4f7fb;
+      --body-grad:
+        radial-gradient(circle at 8% 12%, rgba(253, 186, 116, 0.34), transparent 46%),
+        radial-gradient(circle at 92% 16%, rgba(125, 211, 252, 0.38), transparent 48%),
+        radial-gradient(circle at 86% 85%, rgba(167, 243, 208, 0.36), transparent 48%),
+        radial-gradient(circle at 14% 82%, rgba(196, 181, 253, 0.26), transparent 46%),
+        #f4f7fb;
+      --card: rgba(255, 255, 255, 0.72);
+      --bar-bg: rgba(255, 255, 255, 0.82);
+      --border: rgba(255, 255, 255, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0ea5e9;
+      --ok: #16a34a;
+      --danger: #ef4444;
+      --warn: #d97706;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --pills-bg: rgba(255, 255, 255, 0.58);
+      --grid-bg: rgba(255, 255, 255, 0.62);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    body.dark-mode {
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --glass-surface: rgba(28, 30, 38, 0.72);
-      --glass-surface-strong: rgba(34, 37, 48, 0.86);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      --pill-surface: rgba(51, 65, 85, 0.55);
-      --sep-line: rgba(148, 163, 184, 0.16);
+    html[data-theme="dark"] {
+      --bg: #070b14;
+      --body-grad:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(129, 140, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.14), transparent 46%),
+        #070b14;
+      --card: rgba(255, 255, 255, 0.08);
+      --bar-bg: rgba(15, 23, 42, 0.76);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: rgba(226, 232, 240, 0.65);
+      --accent: #38bdf8;
+      --ok: #4ade80;
+      --danger: #f87171;
+      --warn: #facc15;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --pills-bg: rgba(255, 255, 255, 0.07);
+      --grid-bg: rgba(0, 0, 0, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -42,78 +70,96 @@
     }
 
     body {
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      padding-bottom: calc(104px + var(--safe-bottom));
-      -webkit-tap-highlight-color: transparent;
-      /* Nền Pastel Liquid Glass giống mẫu */
-      background-color: #F3F7FB;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(253, 224, 207, 0.88) 0px, transparent 52%),
-        radial-gradient(at 100% 0%, rgba(203, 233, 255, 0.92) 0px, transparent 54%),
-        radial-gradient(at 100% 100%, rgba(206, 247, 232, 0.85) 0px, transparent 52%),
-        radial-gradient(at 0% 100%, rgba(235, 233, 254, 0.78) 0px, transparent 52%);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+      background: var(--body-grad);
       background-attachment: fixed;
+      color: var(--text);
+      padding-bottom: calc(108px + var(--safe-bottom));
+      transition: background 0.25s ease, color 0.2s ease;
     }
 
-    body.dark-mode {
-      background-color: #0B0F19;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(67, 45, 78, 0.55) 0px, transparent 52%),
-        radial-gradient(at 100% 0%, rgba(22, 62, 99, 0.6) 0px, transparent 54%),
-        radial-gradient(at 100% 100%, rgba(16, 78, 66, 0.5) 0px, transparent 52%),
-        radial-gradient(at 0% 100%, rgba(44, 41, 92, 0.5) 0px, transparent 52%);
-    }
-
-    .ios-header {
+    .glass-header {
       padding-top: calc(var(--safe-top) + 10px);
       padding-bottom: 10px;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: var(--shadow);
     }
 
-    .ios-bottom-nav {
-      padding-bottom: calc(10px + var(--safe-bottom));
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
     }
 
-    /* Thẻ kính lỏng Liquid Glass */
-    .liquid-card {
-      background: var(--glass-surface);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border: 1px solid var(--glass-border);
+    .glass-dock {
+      padding-bottom: calc(8px + var(--safe-bottom));
+    }
+
+    .glass-dock-inner {
+      background: var(--bar-bg);
+      border: 1px solid var(--border);
       border-radius: 24px;
-      box-shadow: var(--glass-shadow);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
     }
 
-    .liquid-bar {
-      background: var(--glass-surface-strong);
-      backdrop-filter: saturate(190%) blur(26px);
-      -webkit-backdrop-filter: saturate(190%) blur(26px);
-      border-bottom: 1px solid var(--glass-border);
-      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--pills-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
     }
 
-    .liquid-dock {
-      background: var(--glass-surface-strong);
-      backdrop-filter: saturate(200%) blur(28px);
-      -webkit-backdrop-filter: saturate(200%) blur(28px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      border-radius: 28px;
+    .theme-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .liquid-pill {
-      background: var(--pill-surface);
-      border: 1px solid var(--glass-border);
+    .theme-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35);
+    }
+
+    .pill-track {
+      background: var(--pills-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .sub-grid {
+      background: var(--grid-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
     }
 
     .ios-hairline + .ios-hairline {
-      border-top: 1px solid var(--sep-line);
+      border-top: 1px solid var(--border-subtle);
     }
 
-    .sub-text {
-      color: var(--text-secondary);
-    }
-
+    .muted-text { color: var(--muted); }
     .ai-markdown p { margin-bottom: 0.65rem; line-height: 1.58; }
     .ai-markdown ul { list-style: disc; padding-left: 1.2rem; margin-bottom: 0.65rem; }
     .ai-markdown li { margin-bottom: 0.35rem; line-height: 1.52; }
@@ -121,43 +167,26 @@
   </style>
 </head>
 <body>
-  <!-- Header Liquid Glass giống mẫu -->
-  <header class="ios-header sticky top-0 z-30 liquid-bar">
+  <header class="glass-header sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
-        <!-- App Icon + Title -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-[#007AFF]/12 border border-[#007AFF]/20 flex items-center justify-center text-[#007AFF] text-lg shrink-0 shadow-sm">
-            💳
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight truncate">
-              Dòng Tiền &amp; Rủi Ro AI
-            </h1>
-            <div id="syncStatus" class="text-[11px] font-medium sub-text truncate">
-              E-commerce • iOS Liquid Glass
-            </div>
-          </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-bold tracking-tight leading-tight truncate">Dòng Tiền &amp; Rủi Ro AI</h1>
+          <div id="syncStatus" class="text-xs muted-text truncate">Đang đồng bộ số liệu...</div>
         </div>
-
-        <!-- Status Pill + Refresh + Sun/Moon Toggle -->
         <div class="flex items-center gap-2 shrink-0">
           <button id="refreshBtn" type="button"
-            class="px-3 py-1.5 rounded-full text-xs font-semibold liquid-pill flex items-center gap-1.5 active:scale-95 transition shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
-            <span>Làm mới</span>
+            class="px-3 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#0ea5e9] to-[#38bdf8] shadow-sm active:scale-95 transition">
+            Làm mới
           </button>
-
-          <button id="themeBtn" type="button" title="Chuyển Sáng / Tối"
-            class="px-2.5 py-1.5 rounded-full liquid-pill flex items-center gap-1.5 text-xs active:scale-95 transition shadow-sm">
-            <span id="sunIcon" class="w-5 h-5 rounded-full bg-white text-amber-500 flex items-center justify-center text-[11px] shadow-sm">☀️</span>
-            <span id="moonIcon" class="w-5 h-5 rounded-full text-slate-400 flex items-center justify-center text-[11px]">🌙</span>
-          </button>
+          <div class="theme-switch" aria-label="Chuyển giao diện Sáng / Tối">
+            <button id="btnLight" class="theme-btn active" type="button" title="Giao diện Sáng">☀️</button>
+            <button id="btnDark" class="theme-btn" type="button" title="Giao diện Tối">🌙</button>
+          </div>
         </div>
       </div>
 
-      <!-- Segmented Sheet Switcher (THỰC TẾ / HIỆN TẠI DỰ KIẾN) -->
-      <div class="grid grid-cols-2 p-1 rounded-full liquid-pill gap-1">
+      <div class="pill-track grid grid-cols-2 gap-1">
         <button type="button" data-sheet="THỰC TẾ" class="sheet-btn py-1.5 rounded-full text-xs font-bold transition">
           THỰC TẾ
         </button>
@@ -168,232 +197,189 @@
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 pt-4 space-y-4">
+  <main class="max-w-4xl mx-auto px-4 pt-4 space-y-3.5">
     <!-- TAB 1: TỔNG QUAN -->
-    <section id="view-overview" class="tab-view space-y-4">
-      <!-- Hàng thẻ KPI chính phong cách Liquid Glass sáng -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <!-- Card 1: Tổng Tiền Hiện Có -->
-        <div id="walletHero" class="liquid-card p-5 space-y-3">
+    <section id="view-overview" class="tab-view space-y-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div id="walletHero" class="glass-card p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span id="cashLabel" class="text-xs font-semibold sub-text">
-              Tổng Tiền Hiện Có
-            </span>
-            <span id="activeSheetTag" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#10B981]/14 text-[#059669] border border-[#10B981]/25">
+            <span id="cashLabel" class="text-xs font-semibold muted-text">TỔNG TIỀN HIỆN CÓ</span>
+            <span id="activeSheetTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#16a34a]/15 text-[#16a34a]">
               THỰC TẾ
             </span>
           </div>
-
-          <div id="totalCashHero" class="text-3xl font-extrabold tracking-tight text-[#059669]">
-            0 đ
-          </div>
-
-          <div class="pt-2.5 border-t border-slate-200/60 dark:border-slate-700/50 flex items-center justify-between text-xs">
-            <span class="sub-text">Chênh lệch ròng:</span>
-            <span id="netWorthHero" class="font-bold text-[#007AFF]">0 đ</span>
+          <div id="totalCashHero" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#16a34a]">0 ₫</div>
+          <div class="sub-grid px-3 py-2 flex items-center justify-between text-xs">
+            <span class="muted-text">Chênh lệch ròng</span>
+            <span id="netWorthHero" class="font-bold text-[#0ea5e9]">0 ₫</span>
           </div>
         </div>
 
-        <!-- Card 2: Tổng Nợ & Thanh Khoản -->
-        <div class="liquid-card p-5 space-y-3">
+        <div class="glass-card p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold sub-text">Tổng Nợ &amp; Nghĩa Vụ</span>
-            <span id="riskBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#10B981]/14 text-[#059669]">
+            <span class="text-xs font-semibold muted-text">TỔNG NỢ</span>
+            <span id="riskBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#16a34a]/15 text-[#16a34a]">
               Đang đo...
             </span>
           </div>
-
-          <div id="totalDebtHero" class="text-3xl font-extrabold tracking-tight text-[#EF4444]">
-            0 đ
-          </div>
-
-          <!-- Thanh đo rủi ro trực quan -->
-          <div class="space-y-1.5 pt-1">
-            <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-700/70 overflow-hidden">
-              <div id="riskProgressBar" class="h-full rounded-full bg-[#10B981] transition-all duration-500" style="width: 20%"></div>
+          <div id="totalDebtHero" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#ef4444]">0 ₫</div>
+          <div class="space-y-1.5">
+            <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-700/60 overflow-hidden">
+              <div id="riskProgressBar" class="h-full rounded-full bg-[#16a34a] transition-all duration-500" style="width: 20%"></div>
             </div>
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="inline-flex items-center gap-1.5 font-medium sub-text">
-                <span id="riskDot" class="w-2 h-2 rounded-full bg-[#10B981]"></span>
-                <span>Chỉ số áp lực dòng tiền</span>
-              </span>
-              <span class="font-semibold text-[#007AFF]">Tự động đo</span>
+            <div class="flex items-center gap-1.5 text-[11px] muted-text">
+              <span id="riskDot" class="w-2 h-2 rounded-full bg-[#16a34a]"></span>
+              <span>Thanh khoản &amp; áp lực công nợ</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Khối Cảnh Báo Nhanh & Nút Mở Trợ Lý AI -->
-      <div id="riskBannerCard" class="liquid-card p-4 space-y-3">
+      <div id="riskBannerCard" class="glass-card p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-xl bg-[#6366F1]/12 text-[#4F46E5] flex items-center justify-center text-sm">🤖</span>
-            <span class="text-xs font-bold tracking-tight">Đánh Giá Rủi Ro &amp; Khuyến Nghị Nhanh</span>
-          </div>
+          <span class="text-xs font-bold uppercase tracking-wider muted-text">Chỉ Số Rủi Ro Dòng Tiền</span>
+          <span class="text-[11px] font-semibold text-[#0ea5e9]">Lớp 1 • Tự động</span>
         </div>
-
-        <p id="riskQuickSummary" class="text-xs sub-text leading-relaxed">
+        <p id="riskQuickSummary" class="text-xs muted-text leading-relaxed">
           Đang tính toán tỷ lệ thanh khoản và áp lực công nợ...
         </p>
-
         <button id="jumpToAiBtn" type="button"
-          class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#007AFF] to-[#5856D6] text-white text-xs font-bold shadow-sm active:scale-[0.99] transition">
-          ✨ Mở Trợ Lý AI Phân Tích &amp; Tư Vấn Chi Tiết →
+          class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#0ea5e9] to-[#6366f1] text-white text-xs font-bold shadow-sm active:scale-[0.99] transition">
+          Mở Trợ Lý AI Phân Tích &amp; Tư Vấn Chi Tiết →
         </button>
       </div>
 
-      <!-- Danh sách các cột Tổng Nợ & Tiền Hiện Có -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <div class="px-2 mb-2 flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#EF4444]">Tổng Nợ</span>
-            <span class="text-[11px] sub-text">Chi tiết từng khoản</span>
-          </div>
-          <div id="debtList" class="liquid-card overflow-hidden"></div>
+          <div class="px-1 mb-1.5 text-xs font-bold uppercase tracking-wider text-[#ef4444]">Tổng Nợ</div>
+          <div id="debtList" class="glass-card overflow-hidden"></div>
         </div>
-
         <div>
-          <div class="px-2 mb-2 flex items-center justify-between">
-            <span id="cashSectionTitle" class="text-xs font-bold uppercase tracking-wider text-[#007AFF]">Tiền Hiện Có</span>
-            <span class="text-[11px] sub-text">Nguồn vốn khả dụng</span>
+          <div class="px-1 mb-1.5 text-xs font-bold uppercase tracking-wider text-[#0ea5e9]">
+            <span id="cashSectionTitle">Tiền Hiện Có</span>
           </div>
-          <div id="cashList" class="liquid-card overflow-hidden"></div>
+          <div id="cashList" class="glass-card overflow-hidden"></div>
         </div>
       </div>
     </section>
 
     <!-- TAB 2: BIỂU ĐỒ -->
-    <section id="view-charts" class="tab-view hidden space-y-4">
-      <div class="liquid-card p-5">
+    <section id="view-charts" class="tab-view hidden space-y-3.5">
+      <div class="glass-card p-4">
         <div class="text-sm font-bold mb-2">So Sánh Từng Hạng Mục</div>
         <div id="chartLegend" class="flex flex-wrap gap-2 mb-3"></div>
-        <div class="h-64">
-          <canvas id="barChart"></canvas>
-        </div>
+        <div class="h-64"><canvas id="barChart"></canvas></div>
       </div>
-      <div class="liquid-card p-5">
+      <div class="glass-card p-4">
         <div class="text-sm font-bold mb-3">Tỷ Trọng Phân Bổ</div>
-        <div class="h-64">
-          <canvas id="doughnutChart"></canvas>
-        </div>
+        <div class="h-64"><canvas id="doughnutChart"></canvas></div>
       </div>
     </section>
 
     <!-- TAB 3: SỔ CHI TIẾT -->
     <section id="view-details" class="tab-view hidden space-y-3">
-      <div class="flex items-center gap-2">
-        <input id="searchInput" type="search" placeholder="Tìm Nợ vay, Nợ NCC, Tiền mặt, Tiền TK hoặc dòng..."
-          class="flex-1 liquid-card px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#007AFF]" />
+      <input id="searchInput" type="search" placeholder="Tìm Nợ vay, Nợ NCC, Tiền mặt, Tiền TK hoặc dòng..."
+        class="w-full glass-card px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]" />
+      <div class="pill-track grid grid-cols-4 gap-1">
+        <button data-filter="all" class="filter-btn py-1.5 rounded-full text-xs font-bold bg-[#0ea5e9] text-white">Tất cả</button>
+        <button data-filter="cash" class="filter-btn py-1.5 rounded-full text-xs font-semibold muted-text">Tiền</button>
+        <button data-filter="debt" class="filter-btn py-1.5 rounded-full text-xs font-semibold muted-text">Nợ</button>
+        <button data-filter="neg" class="filter-btn py-1.5 rounded-full text-xs font-semibold muted-text">Số âm</button>
       </div>
-      <div class="flex gap-2 overflow-x-auto pb-1">
-        <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white shrink-0 shadow-sm">Tất cả</button>
-        <button data-filter="cash" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold liquid-pill shrink-0">Tiền / Dự kiến</button>
-        <button data-filter="debt" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold liquid-pill shrink-0">Nợ</button>
-        <button data-filter="neg" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold liquid-pill shrink-0">Số âm (-)</button>
-      </div>
-      <div id="txList" class="liquid-card overflow-hidden"></div>
+      <div id="txList" class="glass-card overflow-hidden"></div>
     </section>
 
-    <!-- TAB 4: TRỢ LÝ AI QUẢN TRỊ RỦI RO DÒNG TIỀN -->
-    <section id="view-ai" class="tab-view hidden space-y-4">
-      <div class="liquid-card p-5 space-y-3.5 border-2 border-[#6366F1]/25">
+    <!-- TAB 4: TRỢ LÝ AI -->
+    <section id="view-ai" class="tab-view hidden space-y-3.5">
+      <div class="glass-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-[#4F46E5]">
-              GEMINI CFO ADVISOR • LIQUID GLASS
-            </div>
-            <h2 class="text-lg font-extrabold mt-0.5">Quản Trị Rủi Ro Dòng Tiền</h2>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#0ea5e9]">GEMINI CFO ADVISOR</div>
+            <h2 class="text-base font-bold mt-0.5">Quản Trị Rủi Ro Dòng Tiền</h2>
           </div>
-          <span id="aiKeyBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#10B981]/15 text-[#059669]">
+          <span id="aiKeyBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#16a34a]/15 text-[#16a34a]">
             Đang kiểm tra Key...
           </span>
         </div>
-        <p class="text-xs sub-text leading-relaxed">
-          AI đối chiếu đồng thời 2 tab <b>THỰC TẾ</b> và <b>HIỆN TẠI (DỰ KIẾN)</b> để phát hiện nghẽn vốn, áp lực nợ và đề xuất hành động ưu tiên.
+        <p class="text-xs muted-text leading-relaxed">
+          Đối chiếu đồng thời 2 tab <b>THỰC TẾ</b> và <b>HIỆN TẠI (DỰ KIẾN)</b> để phát hiện nghẽn vốn, áp lực nợ và đề xuất hành động.
         </p>
         <button id="runAiFullBtn" type="button"
-          class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#007AFF] to-[#5856D6] text-white text-xs font-bold shadow-md active:scale-[0.99] transition">
-          ✨ Phân Tích Rủi Ro Toàn Diện Ngay
+          class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#0ea5e9] to-[#6366f1] text-white text-xs font-bold active:scale-[0.99] transition">
+          Phân Tích Rủi Ro Toàn Diện Ngay
         </button>
       </div>
 
-      <!-- Gợi ý câu hỏi tình huống nhanh -->
       <div class="flex gap-2 overflow-x-auto pb-1">
         <button type="button" data-prompt="Nếu tuần này nhập thêm 50 triệu hàng và chạy Ads 3 triệu/ngày thì dòng tiền thực tế có chịu nổi không?"
-          class="quick-ai-prompt px-3.5 py-1.5 rounded-full text-[11px] font-semibold liquid-pill shrink-0 shadow-sm">
-          📦 Nhập 50tr hàng + Ads 3tr/ngày?
+          class="quick-ai-prompt px-3.5 py-1.5 rounded-full text-[11px] font-semibold glass-card shrink-0">
+          Nhập 50tr hàng + Ads 3tr/ngày?
         </button>
         <button type="button" data-prompt="Nên ưu tiên trả Nợ NCC hay Nợ vay trước dựa trên lượng tiền mặt và tiền TK hiện tại?"
-          class="quick-ai-prompt px-3.5 py-1.5 rounded-full text-[11px] font-semibold liquid-pill shrink-0 shadow-sm">
-          💳 Ưu tiên trả nợ nào trước?
+          class="quick-ai-prompt px-3.5 py-1.5 rounded-full text-[11px] font-semibold glass-card shrink-0">
+          Ưu tiên trả nợ nào trước?
         </button>
         <button type="button" data-prompt="Vốn đang bị kẹt nhiều nhất ở khâu nào giữa Thực tế và Dự kiến? Làm sao rút ngắn vòng quay?"
-          class="quick-ai-prompt px-3.5 py-1.5 rounded-full text-[11px] font-semibold liquid-pill shrink-0 shadow-sm">
-          🔄 Kẹt vốn ở đâu?
+          class="quick-ai-prompt px-3.5 py-1.5 rounded-full text-[11px] font-semibold glass-card shrink-0">
+          Kẹt vốn ở đâu?
         </button>
       </div>
 
-      <!-- Khung nhập câu hỏi tình huống tùy ý -->
-      <div class="liquid-card p-4 space-y-2.5">
+      <div class="glass-card p-4 space-y-2.5">
         <div class="text-xs font-bold">Hỏi tình huống dòng tiền cụ thể</div>
         <div class="flex gap-2">
           <input id="aiQuestionInput" type="text" placeholder="Ví dụ: Tuần tới chi 40tr trả NCC có bị hụt tiền chạy Ads không?"
-            class="flex-1 rounded-2xl liquid-pill px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#007AFF]" />
-          <button id="askAiBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#007AFF] text-white text-xs font-bold shrink-0 shadow-sm active:scale-95 transition">
+            class="flex-1 sub-grid px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]" />
+          <button id="askAiBtn" type="button" class="px-4 py-2 rounded-2xl bg-[#0ea5e9] text-white text-xs font-bold shrink-0 active:scale-95 transition">
             Hỏi AI
           </button>
         </div>
       </div>
 
-      <!-- Kết quả tư vấn AI -->
-      <div class="liquid-card p-5 space-y-2.5">
+      <div class="glass-card p-4 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">Báo Cáo Tư Vấn Từ Gemini</span>
-          <span id="aiTimestamp" class="text-[11px] sub-text"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0ea5e9]">Báo Cáo Tư Vấn Từ Gemini</span>
+          <span id="aiTimestamp" class="text-[11px] muted-text"></span>
         </div>
         <div id="aiResultBox" class="ai-markdown text-xs leading-relaxed pt-1">
-          Bấm <b>"Phân Tích Rủi Ro Toàn Diện Ngay"</b> hoặc chọn một câu hỏi tình huống phía trên để AI đọc số liệu từ Google Sheets và tư vấn.
+          Bấm <b>"Phân Tích Rủi Ro Toàn Diện Ngay"</b> hoặc chọn một câu hỏi tình huống phía trên.
         </div>
       </div>
     </section>
 
     <!-- TAB 5: CÀI ĐẶT -->
-    <section id="view-settings" class="tab-view hidden space-y-4">
-      <div class="liquid-card p-5 space-y-3">
+    <section id="view-settings" class="tab-view hidden space-y-3.5">
+      <div class="glass-card p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div class="text-sm font-bold">Link Web App Google Apps Script (/exec)</div>
-          <button id="resetDefaultUrlBtn" type="button" class="text-xs font-semibold text-[#007AFF]">
-            Dùng link mặc định
-          </button>
+          <button id="resetDefaultUrlBtn" type="button" class="text-xs font-semibold text-[#0ea5e9]">Mặc định</button>
         </div>
         <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
-          class="w-full rounded-2xl liquid-pill px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#007AFF]" />
-        <button id="saveUrlBtn" class="w-full py-2.5 rounded-2xl bg-[#007AFF] text-white text-sm font-semibold shadow-sm active:scale-[0.99] transition">
+          class="w-full sub-grid px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]" />
+        <button id="saveUrlBtn" class="w-full py-2.5 rounded-2xl bg-[#0ea5e9] text-white text-sm font-bold active:scale-[0.99] transition">
           Lưu Link &amp; Tải Lại
         </button>
       </div>
 
-      <div class="liquid-card p-5 space-y-3">
+      <div class="glass-card p-4 space-y-3">
         <div>
-          <div class="text-sm font-bold">Gemini API Key của bạn</div>
-          <div class="text-xs sub-text mt-0.5">
-            Key được gửi sang Google Apps Script và lưu kín trong Script Properties (không lộ công khai trên GitHub).
-          </div>
+          <div class="text-sm font-bold">Gemini API Key (AQ... / AIza...)</div>
+          <div class="text-xs muted-text mt-0.5">Lưu trực tiếp vào Script Properties của Google Apps Script.</div>
         </div>
-        <input id="geminiKeyInput" type="password" placeholder="AQ... hoặc AIzaSy..."
-          class="w-full rounded-2xl liquid-pill px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#5856D6]" />
-        <button id="saveGeminiKeyBtn" type="button" class="w-full py-2.5 rounded-2xl bg-[#5856D6] text-white text-sm font-semibold shadow-sm active:scale-[0.99] transition">
+        <input id="geminiKeyInput" type="password" placeholder="AQ..."
+          class="w-full sub-grid px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0ea5e9]" />
+        <button id="saveGeminiKeyBtn" type="button" class="w-full py-2.5 rounded-2xl bg-[#6366f1] text-white text-sm font-bold active:scale-[0.99] transition">
           Lưu Gemini API Key Vào Apps Script
         </button>
-        <div id="geminiKeyStatus" class="text-xs sub-text"></div>
+        <div id="geminiKeyStatus" class="text-xs muted-text"></div>
       </div>
 
-      <div class="liquid-card p-5 flex items-center justify-between">
+      <div class="glass-card p-4 flex items-center justify-between">
         <div>
           <div class="text-sm font-bold">Chu kỳ tự động cập nhật</div>
-          <div class="text-xs sub-text">Tự động làm mới dữ liệu từ Google Sheets</div>
+          <div class="text-xs muted-text">Làm mới dữ liệu từ Google Sheets</div>
         </div>
-        <select id="intervalSelect" class="rounded-2xl liquid-pill px-3.5 py-2 text-xs font-semibold">
+        <select id="intervalSelect" class="sub-grid px-3 py-2 text-xs font-semibold">
           <option value="5000">5 giây</option>
           <option value="10000" selected>10 giây</option>
           <option value="30000">30 giây</option>
@@ -404,28 +390,22 @@
     </section>
   </main>
 
-  <!-- Floating Liquid Glass Bottom Dock -->
-  <nav class="ios-bottom-nav fixed bottom-0 inset-x-0 z-30 px-3 pt-2 pointer-events-none">
-    <div class="max-w-lg mx-auto liquid-dock grid grid-cols-5 py-2 px-1.5 text-[10px] font-semibold pointer-events-auto">
-      <button data-tab="overview" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl bg-[#007AFF]/12 text-[#007AFF]">
-        <span class="text-sm">💳</span>
-        <span>Tổng quan</span>
+  <nav class="glass-dock fixed bottom-0 inset-x-0 z-30 px-3 pt-2 pointer-events-none">
+    <div class="max-w-lg mx-auto glass-dock-inner grid grid-cols-5 py-1.5 px-1 text-[10px] font-semibold pointer-events-auto">
+      <button data-tab="overview" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl bg-[#0ea5e9]/15 text-[#0ea5e9]">
+        <span>💳</span><span>Tổng quan</span>
       </button>
-      <button data-tab="charts" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl sub-text">
-        <span class="text-sm">📊</span>
-        <span>Biểu đồ</span>
+      <button data-tab="charts" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl muted-text">
+        <span>📊</span><span>Biểu đồ</span>
       </button>
-      <button data-tab="details" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl sub-text">
-        <span class="text-sm">🧾</span>
-        <span>Chi tiết</span>
+      <button data-tab="details" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl muted-text">
+        <span>🧾</span><span>Chi tiết</span>
       </button>
-      <button data-tab="ai" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl sub-text">
-        <span class="text-sm">🤖</span>
-        <span>Trợ lý AI</span>
+      <button data-tab="ai" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl muted-text">
+        <span>🤖</span><span>Trợ lý AI</span>
       </button>
-      <button data-tab="settings" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl sub-text">
-        <span class="text-sm">⚙️</span>
-        <span>Cài đặt</span>
+      <button data-tab="settings" class="nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl muted-text">
+        <span>⚙️</span><span>Cài đặt</span>
       </button>
     </div>
   </nav>
@@ -434,12 +414,12 @@
     const DEFAULT_EXEC_URL = "https://script.google.com/macros/s/AKfycbzg42o7O0pX6C623p9l15f3c8o1w9g2e5d7s8a9f0g1h2j3k4l5m6n7o8p9/exec";
     const URL_KEY = "ios_cashflow_exec_url_v3";
     const SHEET_KEY = "ios_cashflow_active_sheet_v3";
-    const THEME_KEY = "ios_cashflow_dark_v3";
+    const THEME_KEY = "adsflow_theme_v1";
     const CACHE_PREFIX = "ios_cashflow_sheet_cache_v3_";
     const AI_CACHE_KEY = "ios_cashflow_ai_last_v3";
 
-    const EXTRA_CASH_PALETTE = ["#5856D6", "#00C7BE", "#AF52DE", "#FF2D55", "#30B0C7", "#A2845E"];
-    const EXTRA_DEBT_PALETTE = ["#FF3B30", "#FF9500", "#D70015", "#C93400"];
+    const EXTRA_CASH_PALETTE = ["#6366f1", "#0ea5e9", "#14b8a6", "#a855f7", "#06b6d4"];
+    const EXTRA_DEBT_PALETTE = ["#ef4444", "#f97316", "#e11d48", "#d97706"];
 
     let currentSheet = localStorage.getItem(SHEET_KEY) || "THỰC TẾ";
     let currentFilter = "all";
@@ -450,105 +430,82 @@
     let barChart = null;
     let doughnutChart = null;
 
-    const syncStatus = document.getElementById("syncStatus");
-    const apiUrlInput = document.getElementById("apiUrlInput");
+    const $ = (id) => document.getElementById(id);
+    const syncStatus = $("syncStatus");
+    const apiUrlInput = $("apiUrlInput");
 
     function normalizeLabel(str) {
-      return String(str || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+      return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
     }
 
     function getCategoryColor(name, group, index = 0) {
       const norm = normalizeLabel(name);
-      if (norm.includes("no vay") || norm === "vay") return "#FF3B30";
-      if (norm.includes("no ncc") || norm.includes("nha cung cap")) return "#FF9500";
-      if (norm.includes("tien tk") || norm.includes("tai khoan") || norm.includes("ngan hang")) return "#007AFF";
-      if (norm.includes("tien mat") || norm === "tien quy") return "#10B981";
-      if (group === "debt") return EXTRA_DEBT_PALETTE[index % EXTRA_DEBT_PALETTE.length];
-      return EXTRA_CASH_PALETTE[index % EXTRA_CASH_PALETTE.length];
+      if (norm.includes("no vay") || norm === "vay") return "#ef4444";
+      if (norm.includes("no ncc") || norm.includes("nha cung cap")) return "#f97316";
+      if (norm.includes("tien tk") || norm.includes("tai khoan") || norm.includes("ngan hang")) return "#0ea5e9";
+      if (norm.includes("tien mat") || norm === "tien quy") return "#16a34a";
+      return group === "debt"
+        ? EXTRA_DEBT_PALETTE[index % EXTRA_DEBT_PALETTE.length]
+        : EXTRA_CASH_PALETTE[index % EXTRA_CASH_PALETTE.length];
     }
 
     function getActiveUrl() {
-      const saved = (localStorage.getItem(URL_KEY) || "").trim();
-      return saved || DEFAULT_EXEC_URL;
+      return (localStorage.getItem(URL_KEY) || "").trim() || DEFAULT_EXEC_URL;
     }
 
     function getCachedSheet(sheetName) {
-      try {
-        const raw = localStorage.getItem(CACHE_PREFIX + sheetName);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
+      try { return JSON.parse(localStorage.getItem(CACHE_PREFIX + sheetName) || "null"); } catch (_) { return null; }
     }
 
     function setCachedSheet(sheetName, data) {
-      try {
-        localStorage.setItem(CACHE_PREFIX + sheetName, JSON.stringify({
-          ...data,
-          _savedAt: Date.now()
-        }));
-      } catch (e) {}
+      try { localStorage.setItem(CACHE_PREFIX + sheetName, JSON.stringify({ ...data, _savedAt: Date.now() })); } catch (_) {}
     }
 
     function formatVND(num) {
       const n = Number(num || 0);
-      const sign = n < 0 ? "-" : "";
-      return sign + Math.abs(Math.round(n)).toLocaleString("vi-VN") + " đ";
+      return (n < 0 ? "-" : "") + Math.abs(Math.round(n)).toLocaleString("vi-VN") + " ₫";
     }
 
-    function applyTheme(isDark) {
-      document.body.classList.toggle("dark-mode", isDark);
-      localStorage.setItem(THEME_KEY, isDark ? "1" : "0");
-
-      const sun = document.getElementById("sunIcon");
-      const moon = document.getElementById("moonIcon");
-      if (isDark) {
-        sun.className = "w-5 h-5 rounded-full text-slate-400 flex items-center justify-center text-[11px]";
-        moon.className = "w-5 h-5 rounded-full bg-slate-800 text-indigo-300 flex items-center justify-center text-[11px] shadow-sm";
-      } else {
-        sun.className = "w-5 h-5 rounded-full bg-white text-amber-500 flex items-center justify-center text-[11px] shadow-sm";
-        moon.className = "w-5 h-5 rounded-full text-slate-400 flex items-center justify-center text-[11px]";
-      }
-
+    function applyTheme(theme) {
+      const mode = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", mode);
+      $("btnLight").classList.toggle("active", mode === "light");
+      $("btnDark").classList.toggle("active", mode === "dark");
+      const metaBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (metaBar) metaBar.setAttribute("content", mode === "dark" ? "black-translucent" : "default");
+      try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
+      updateSheetButtons();
       if (latestData) renderCharts(latestData);
     }
 
     function switchTab(target) {
       document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
-      document.getElementById("view-" + target).classList.remove("hidden");
+      $("view-" + target).classList.remove("hidden");
       document.querySelectorAll(".nav-btn").forEach(b => {
         b.className = b.dataset.tab === target
-          ? "nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl bg-[#007AFF]/12 text-[#007AFF]"
-          : "nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl sub-text";
+          ? "nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl bg-[#0ea5e9]/15 text-[#0ea5e9]"
+          : "nav-btn flex flex-col items-center gap-0.5 py-1 rounded-2xl muted-text";
       });
       if (target === "charts" && latestData) renderCharts(latestData);
     }
 
     function updateSheetButtons() {
-      const isDark = document.body.classList.contains("dark-mode");
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       document.querySelectorAll(".sheet-btn").forEach(btn => {
         const active = btn.dataset.sheet === currentSheet;
         btn.className = active
-          ? `sheet-btn py-1.5 rounded-full text-xs font-bold ${isDark ? "bg-slate-800 text-white" : "bg-white text-slate-900"} shadow-sm transition`
-          : "sheet-btn py-1.5 rounded-full text-xs font-bold sub-text transition";
+          ? `sheet-btn py-1.5 rounded-full text-xs font-bold shadow-sm transition ${isDark ? "bg-slate-800 text-white" : "bg-white text-slate-900"}`
+          : "sheet-btn py-1.5 rounded-full text-xs font-bold muted-text transition";
       });
       const isForecast = currentSheet.includes("DỰ KIẾN");
-      document.getElementById("cashLabel").textContent = isForecast ? "Dự Kiến Tiền Công Ty" : "Tổng Tiền Hiện Có";
-      document.getElementById("cashSectionTitle").textContent = isForecast ? "Dự Kiến Tiền Công Ty" : "Tiền Hiện Có";
-      document.getElementById("activeSheetTag").textContent = isForecast ? "DỰ KIẾN" : "THỰC TẾ";
+      $("cashLabel").textContent = isForecast ? "DỰ KIẾN TIỀN CÔNG TY" : "TỔNG TIỀN HIỆN CÓ";
+      $("cashSectionTitle").textContent = isForecast ? "Dự Kiến Tiền Công Ty" : "Tiền Hiện Có";
+      $("activeSheetTag").textContent = isForecast ? "DỰ KIẾN" : "THỰC TẾ";
     }
 
     function callAppsScriptJSONP(baseUrl, queryParams = {}, timeoutMs = 20000) {
       return new Promise((resolve, reject) => {
-        if (!baseUrl) {
-          reject(new Error("Chưa cấu hình link /exec"));
-          return;
-        }
+        if (!baseUrl) return reject(new Error("Chưa cấu hình link /exec"));
         const cb = "ios_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
         const urlObj = new URL(baseUrl);
         urlObj.searchParams.set("callback", cb);
@@ -561,25 +518,14 @@
         script.src = urlObj.toString();
         script.async = true;
 
-        const timeout = setTimeout(() => {
-          cleanup();
-          reject(new Error("Quá thời gian phản hồi"));
-        }, timeoutMs);
-
+        const timeout = setTimeout(() => { cleanup(); reject(new Error("Quá thời gian phản hồi")); }, timeoutMs);
         function cleanup() {
           clearTimeout(timeout);
           if (script.parentNode) script.parentNode.removeChild(script);
-          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+          try { delete window[cb]; } catch (_) { window[cb] = undefined; }
         }
-
-        window[cb] = function (data) {
-          cleanup();
-          resolve(data);
-        };
-        script.onerror = function () {
-          cleanup();
-          reject(new Error("Không kết nối được link /exec"));
-        };
+        window[cb] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error("Không kết nối được link /exec")); };
         document.body.appendChild(script);
       });
     }
@@ -590,16 +536,11 @@
       const net = totalCash - totalDebt;
       const items = Object.values(data.indicators || {});
 
-      let liquidCash = 0;
-      let debtNcc = 0;
-      let debtLoan = 0;
-
+      let liquidCash = 0, debtNcc = 0, debtLoan = 0;
       items.forEach(item => {
         const norm = normalizeLabel(item.name);
         const val = Number(item.value || 0);
-        if (norm.includes("tien mat") || norm.includes("tien tk") || norm.includes("tai khoan")) {
-          liquidCash += val;
-        }
+        if (norm.includes("tien mat") || norm.includes("tien tk") || norm.includes("tai khoan")) liquidCash += val;
         if (norm.includes("no ncc")) debtNcc += val;
         if (norm.includes("no vay") || norm === "vay") debtLoan += val;
       });
@@ -607,97 +548,64 @@
       const effectiveCash = liquidCash > 0 ? liquidCash : totalCash;
       const ratio = totalDebt > 0 ? (effectiveCash / totalDebt) : 2.5;
 
-      let riskScore = 20;
-      let levelText = "AN TOÀN";
-      let colorHex = "#10B981";
-      let badgeBg = "rgba(16, 185, 129, 0.14)";
-      let message = "";
+      let riskScore = 25, levelText = "AN TOÀN", colorHex = "#16a34a", badgeBg = "rgba(22,163,74,0.14)";
+      let message = `Tiền khả dụng phủ ${Math.round(ratio * 100)}% tổng nợ (chênh lệch ${formatVND(net)}).`;
 
       if (totalDebt === 0 && totalCash > 0) {
-        riskScore = 12;
-        levelText = "RẤT AN TOÀN";
-        message = `Chưa ghi nhận áp lực nợ. Tiền hiện có (${formatVND(totalCash)}) sẵn sàng cho nhập hàng và chạy Ads.`;
+        riskScore = 12; levelText = "RẤT AN TOÀN";
+        message = `Chưa ghi nhận áp lực nợ. Tiền hiện có (${formatVND(totalCash)}) sẵn sàng xoay vòng.`;
       } else if (net < 0 || ratio < 0.6) {
-        riskScore = 85;
-        levelText = "NGUY HIỂM";
-        colorHex = "#EF4444";
-        badgeBg = "rgba(239, 68, 68, 0.14)";
-        message = `Tiền thanh khoản (${formatVND(effectiveCash)}) chỉ phủ được ${Math.round(ratio * 100)}% tổng nợ (${formatVND(totalDebt)}). Cần siết chi và thu hồi dòng tiền ngay.`;
+        riskScore = 85; levelText = "NGUY HIỂM"; colorHex = "#ef4444"; badgeBg = "rgba(239,68,68,0.14)";
+        message = `Tiền thanh khoản (${formatVND(effectiveCash)}) chỉ phủ ${Math.round(ratio * 100)}% tổng nợ (${formatVND(totalDebt)}).`;
       } else if (ratio < 1.15) {
-        riskScore = 55;
-        levelText = "CẢNH BÁO";
-        colorHex = "#F59E0B";
-        badgeBg = "rgba(245, 158, 11, 0.15)";
-        message = `Tỷ lệ tiền/nợ ở mức sát ngưỡng (${Math.round(ratio * 100)}%). Nợ NCC: ${formatVND(debtNcc)}, Nợ vay: ${formatVND(debtLoan)} — cần cân đối trước khi nhập lô mới.`;
-      } else {
-        riskScore = 25;
-        levelText = "AN TOÀN";
-        message = `Tiền khả dụng phủ ${Math.round(ratio * 100)}% tổng nợ (chênh lệch dương ${formatVND(net)}). Dòng tiền đủ sức xoay vòng.`;
+        riskScore = 55; levelText = "CẢNH BÁO"; colorHex = "#d97706"; badgeBg = "rgba(217,119,6,0.15)";
+        message = `Tỷ lệ tiền/nợ sát ngưỡng (${Math.round(ratio * 100)}%). Nợ NCC: ${formatVND(debtNcc)}, Nợ vay: ${formatVND(debtLoan)}.`;
       }
 
-      document.getElementById("riskDot").style.backgroundColor = colorHex;
-      const badge = document.getElementById("riskBadge");
+      $("riskDot").style.backgroundColor = colorHex;
+      const badge = $("riskBadge");
       badge.textContent = `${levelText} (${riskScore}/100)`;
       badge.style.color = colorHex;
       badge.style.backgroundColor = badgeBg;
-
-      const bar = document.getElementById("riskProgressBar");
-      bar.style.width = `${riskScore}%`;
-      bar.style.backgroundColor = colorHex;
-
-      document.getElementById("riskQuickSummary").textContent = message;
+      $("riskProgressBar").style.width = `${riskScore}%`;
+      $("riskProgressBar").style.backgroundColor = colorHex;
+      $("riskQuickSummary").textContent = message;
     }
 
     function renderCharts(data) {
-      const ind = data.indicators || {};
-      const entries = Object.values(ind);
+      const entries = Object.values(data.indicators || {});
       const labels = entries.map(item => item.name);
       const values = entries.map(item => Math.abs(Number(item.value || 0)));
       const colors = entries.map((item, idx) => getCategoryColor(item.name, item.group, idx));
-      const isDark = document.body.classList.contains("dark-mode");
-      const tickColor = isDark ? "#94A3B8" : "#64748B";
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const tickColor = isDark ? "#cbd5e1" : "#64748b";
 
-      const legendEl = document.getElementById("chartLegend");
-      legendEl.innerHTML = entries.map((item, idx) => {
-        const c = colors[idx];
-        return `
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold liquid-pill">
-            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color:${c}"></span>
-            <span>${item.name}</span>
-          </span>
-        `;
-      }).join("");
+      $("chartLegend").innerHTML = entries.map((item, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold sub-grid">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color:${colors[idx]}"></span>
+          <span>${item.name}</span>
+        </span>
+      `).join("");
 
-      const bCtx = document.getElementById("barChart").getContext("2d");
       if (barChart) barChart.destroy();
-      barChart = new Chart(bCtx, {
+      barChart = new Chart($("barChart").getContext("2d"), {
         type: "bar",
-        data: {
-          labels,
-          datasets: [{ data: values, backgroundColor: colors, borderRadius: 10 }]
-        },
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderRadius: 8 }] },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
           scales: {
             x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { display: false } },
-            y: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: isDark ? "rgba(148,163,184,0.12)" : "rgba(148,163,184,0.2)" } }
+            y: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: isDark ? "rgba(255,255,255,0.08)" : "rgba(148,163,184,0.2)" } }
           }
         }
       });
 
-      const dCtx = document.getElementById("doughnutChart").getContext("2d");
       if (doughnutChart) doughnutChart.destroy();
-      doughnutChart = new Chart(dCtx, {
+      doughnutChart = new Chart($("doughnutChart").getContext("2d"), {
         type: "doughnut",
-        data: {
-          labels,
-          datasets: [{ data: values, backgroundColor: colors, borderWidth: 2 }]
-        },
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2 }] },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           plugins: { legend: { position: "bottom", labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } } }
         }
       });
@@ -710,54 +618,44 @@
         if (currentFilter === "debt" && t.group !== "Nợ") return false;
         if (currentFilter === "cash" && t.group === "Nợ") return false;
         if (currentFilter === "neg" && amt >= 0) return false;
-        if (kw) {
-          const hay = `${t.category || ""} ${t.group || ""} dòng ${t.row || ""}`.toLowerCase();
-          if (!hay.includes(kw)) return false;
-        }
+        if (kw && !`${t.category || ""} ${t.group || ""} dòng ${t.row || ""}`.toLowerCase().includes(kw)) return false;
         return true;
       });
 
-      const container = document.getElementById("txList");
       if (!filtered.length) {
-        container.innerHTML = `<div class="p-6 text-center text-xs sub-text">Không có khoản chi tiết nào khớp.</div>`;
+        $("txList").innerHTML = `<div class="p-6 text-center text-xs muted-text">Không có khoản chi tiết nào khớp.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map((t, idx) => {
-        const isDebt = t.group === "Nợ";
-        const amt = Number(t.amount || 0);
-        const colorHex = getCategoryColor(t.category, isDebt ? "debt" : "cash", idx);
+      $("txList").innerHTML = filtered.map((t, idx) => {
+        const c = getCategoryColor(t.category, t.group === "Nợ" ? "debt" : "cash", idx);
         return `
-          <div class="ios-hairline px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="ios-hairline px-4 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${colorHex}"></span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${c}"></span>
               <div class="truncate">
                 <div class="text-sm font-semibold truncate">${t.category}</div>
-                <div class="text-[11px] sub-text">Dòng ${t.row} · ${t.group}</div>
+                <div class="text-[11px] muted-text">Dòng ${t.row} · ${t.group}</div>
               </div>
             </div>
-            <div class="text-sm font-bold shrink-0" style="color:${colorHex}">${formatVND(amt)}</div>
+            <div class="text-sm font-bold shrink-0" style="color:${c}">${formatVND(t.amount)}</div>
           </div>
         `;
       }).join("");
     }
 
     function renderAll(data) {
-      if (!data || data.ok === false) {
-        throw new Error(data?.error || "Lỗi dữ liệu từ sheet");
-      }
+      if (!data || data.ok === false) throw new Error(data?.error || "Lỗi dữ liệu từ sheet");
       latestData = data;
 
       const totalDebt = Number(data.summary?.totalDebt || 0);
       const totalCash = Number(data.summary?.totalCash || 0);
       const netWorth = Number(data.summary?.netWorth ?? (totalCash - totalDebt));
 
-      document.getElementById("totalCashHero").textContent = (totalCash > 0 ? "+" : "") + formatVND(totalCash);
-      document.getElementById("totalDebtHero").textContent = formatVND(totalDebt);
-
-      const netEl = document.getElementById("netWorthHero");
-      netEl.textContent = (netWorth > 0 ? "+" : "") + formatVND(netWorth);
-      netEl.className = "font-bold " + (netWorth < 0 ? "text-[#EF4444]" : "text-[#007AFF]");
+      $("totalCashHero").textContent = formatVND(totalCash);
+      $("totalDebtHero").textContent = formatVND(totalDebt);
+      $("netWorthHero").textContent = formatVND(netWorth);
+      $("netWorthHero").className = "font-bold " + (netWorth < 0 ? "text-[#ef4444]" : "text-[#0ea5e9]");
 
       evaluateQuantitativeRisk(data);
 
@@ -765,234 +663,141 @@
       const debtItems = items.filter(i => i.group === "debt");
       const cashItems = items.filter(i => i.group !== "debt");
 
-      document.getElementById("debtList").innerHTML = debtItems.length
+      $("debtList").innerHTML = debtItems.length
         ? debtItems.map((i, idx) => {
             const c = getCategoryColor(i.name, "debt", idx);
-            return `
-              <div class="ios-hairline px-4 py-3.5 flex items-center justify-between gap-3">
-                <span class="inline-flex items-center gap-2.5 text-sm font-semibold">
-                  <span class="w-2.5 h-2.5 rounded-full" style="background-color:${c}"></span>
-                  <span>${i.name}</span>
-                </span>
-                <span class="text-sm font-bold" style="color:${c}">${formatVND(i.value)}</span>
-              </div>
-            `;
+            return `<div class="ios-hairline px-4 py-3 flex items-center justify-between gap-3"><span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-2.5 h-2.5 rounded-full" style="background-color:${c}"></span><span>${i.name}</span></span><span class="text-sm font-bold" style="color:${c}">${formatVND(i.value)}</span></div>`;
           }).join("")
-        : `<div class="p-4 text-xs sub-text">Không có cột nợ</div>`;
+        : `<div class="p-4 text-xs muted-text">Không có cột nợ</div>`;
 
-      document.getElementById("cashList").innerHTML = cashItems.length
+      $("cashList").innerHTML = cashItems.length
         ? cashItems.map((i, idx) => {
             const c = getCategoryColor(i.name, "cash", idx);
-            return `
-              <div class="ios-hairline px-4 py-3.5 flex items-center justify-between gap-3">
-                <span class="inline-flex items-center gap-2.5 text-sm font-semibold">
-                  <span class="w-2.5 h-2.5 rounded-full" style="background-color:${c}"></span>
-                  <span>${i.name}</span>
-                </span>
-                <span class="text-sm font-bold" style="color:${c}">${formatVND(i.value)}</span>
-              </div>
-            `;
+            return `<div class="ios-hairline px-4 py-3 flex items-center justify-between gap-3"><span class="inline-flex items-center gap-2.5 text-sm font-semibold"><span class="w-2.5 h-2.5 rounded-full" style="background-color:${c}"></span><span>${i.name}</span></span><span class="text-sm font-bold" style="color:${c}">${formatVND(i.value)}</span></div>`;
           }).join("")
-        : `<div class="p-4 text-xs sub-text">Không có cột tiền</div>`;
+        : `<div class="p-4 text-xs muted-text">Không có cột tiền</div>`;
 
-      const aiBadge = document.getElementById("aiKeyBadge");
-      if (data.hasGeminiKey) {
-        aiBadge.textContent = "Đã gắn Gemini Key";
-        aiBadge.className = "text-[11px] font-bold px-3 py-1 rounded-full bg-[#10B981]/15 text-[#059669]";
-      } else {
-        aiBadge.textContent = "Chưa gắn Key";
-        aiBadge.className = "text-[11px] font-bold px-3 py-1 rounded-full bg-[#F59E0B]/15 text-[#D97706]";
-      }
+      const aiBadge = $("aiKeyBadge");
+      aiBadge.textContent = data.hasGeminiKey ? "Đã gắn Gemini Key" : "Chưa gắn Key";
+      aiBadge.className = data.hasGeminiKey
+        ? "text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#16a34a]/15 text-[#16a34a]"
+        : "text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#d97706]/15 text-[#d97706]";
 
       renderTransactions(data.transactions || []);
       renderCharts(data);
-
-      syncStatus.textContent = `Cập nhật ${new Date().toLocaleTimeString("vi-VN")} • ${data.sheetName}`;
+      syncStatus.textContent = `Cập nhật ${new Date().toLocaleTimeString("vi-VN")} · ${data.sheetName}`;
     }
 
     function formatBasicMarkdown(text) {
       return String(text || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/^###\s+(.+)$/gm, "<h3 class='text-sm mt-3 mb-1 text-[#4F46E5]'>$1</h3>")
-        .replace(/^##\s+(.+)$/gm, "<h3 class='text-sm mt-3 mb-1 text-[#4F46E5]'>$1</h3>")
-        .replace(/^\*\s+(.+)$/gm, "<li>$1</li>")
-        .replace(/^-\s+(.+)$/gm, "<li>$1</li>")
-        .replace(/\n{2,}/g, "</p><p>")
-        .replace(/\n/g, "<br/>");
+        .replace(/^###?\s+(.+)$/gm, "<h3 class='text-sm mt-3 mb-1 text-[#0ea5e9]'>$1</h3>")
+        .replace(/^[-*]\s+(.+)$/gm, "<li>$1</li>")
+        .replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br/>");
     }
 
     async function requestAiAdvice(customQuestion = "") {
-      const url = getActiveUrl();
-      const resultBox = document.getElementById("aiResultBox");
-      const timeBox = document.getElementById("aiTimestamp");
-
-      resultBox.innerHTML = `<div class="py-4 text-center text-xs text-[#4F46E5] font-semibold animate-pulse">🤖 Gemini đang đọc 2 tab Thực tế &amp; Dự kiến để phân tích rủi ro...</div>`;
+      const resultBox = $("aiResultBox");
+      const timeBox = $("aiTimestamp");
+      resultBox.innerHTML = `<div class="py-4 text-center text-xs text-[#0ea5e9] font-semibold animate-pulse">Gemini đang đọc 2 tab Thực tế &amp; Dự kiến...</div>`;
       timeBox.textContent = "";
-
       try {
-        const res = await callAppsScriptJSONP(url, {
-          action: "ai_advice",
-          question: customQuestion
-        }, 45000);
-
-        if (!res || res.ok === false) {
-          throw new Error(res?.error || "Không nhận được phản hồi từ AI");
-        }
-
+        const res = await callAppsScriptJSONP(getActiveUrl(), { action: "ai_advice", question: customQuestion }, 45000);
+        if (!res || res.ok === false) throw new Error(res?.error || "Không nhận được phản hồi từ AI");
         const html = `<p>${formatBasicMarkdown(res.advice)}</p>`;
         resultBox.innerHTML = html;
         const ts = new Date().toLocaleTimeString("vi-VN");
         timeBox.textContent = `Phân tích lúc ${ts}`;
-
-        localStorage.setItem(AI_CACHE_KEY, JSON.stringify({
-          html,
-          ts
-        }));
+        localStorage.setItem(AI_CACHE_KEY, JSON.stringify({ html, ts }));
       } catch (err) {
-        resultBox.innerHTML = `<div class="p-3 rounded-2xl bg-[#EF4444]/10 text-[#EF4444] text-xs font-medium">${err.message}</div>`;
+        resultBox.innerHTML = `<div class="p-3 rounded-xl bg-[#ef4444]/10 text-[#ef4444] text-xs font-medium">${err.message}</div>`;
       }
     }
 
     async function syncNow(preferCache = true) {
       const targetSheet = currentSheet;
       const token = ++activeRequestToken;
-      const url = getActiveUrl();
       updateSheetButtons();
-
       const cached = preferCache ? getCachedSheet(targetSheet) : null;
-      if (cached) {
-        renderAll(cached);
-        syncStatus.textContent = `Đang làm mới ${targetSheet}...`;
-      } else {
-        syncStatus.textContent = `Đang tải ${targetSheet}...`;
-      }
+      if (cached) { renderAll(cached); syncStatus.textContent = `Đang làm mới ${targetSheet}...`; }
+      else syncStatus.textContent = `Đang tải ${targetSheet}...`;
 
       try {
-        const data = await callAppsScriptJSONP(url, { sheet: targetSheet }, 15000);
+        const data = await callAppsScriptJSONP(getActiveUrl(), { sheet: targetSheet }, 15000);
         if (token !== activeRequestToken) return;
         setCachedSheet(targetSheet, data);
-        if (currentSheet === targetSheet) {
-          renderAll(data);
-        }
+        if (currentSheet === targetSheet) renderAll(data);
       } catch (err) {
         if (token !== activeRequestToken) return;
-        if (!cached && currentSheet === targetSheet) {
-          syncStatus.textContent = "Lỗi: " + err.message;
-        } else if (currentSheet === targetSheet) {
-          syncStatus.textContent = `Dùng bản lưu tạm • ${targetSheet}`;
-        }
+        if (!cached && currentSheet === targetSheet) syncStatus.textContent = "Lỗi: " + err.message;
+        else if (currentSheet === targetSheet) syncStatus.textContent = `Dùng bản lưu tạm · ${targetSheet}`;
       }
     }
 
     function restartTimer() {
       if (timerId) clearInterval(timerId);
-      const ms = Number(document.getElementById("intervalSelect").value);
+      const ms = Number($("intervalSelect").value);
       if (ms > 0) timerId = setInterval(() => syncNow(true), ms);
     }
 
-    document.querySelectorAll(".sheet-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentSheet = btn.dataset.sheet;
-        localStorage.setItem(SHEET_KEY, currentSheet);
-        updateSheetButtons();
-        syncNow(true);
-      });
-    });
-
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    document.getElementById("jumpToAiBtn").addEventListener("click", () => switchTab("ai"));
-    document.getElementById("runAiFullBtn").addEventListener("click", () => requestAiAdvice(""));
-
-    document.getElementById("askAiBtn").addEventListener("click", () => {
-      const q = document.getElementById("aiQuestionInput").value.trim();
+    document.querySelectorAll(".sheet-btn").forEach(btn => btn.addEventListener("click", () => {
+      currentSheet = btn.dataset.sheet;
+      localStorage.setItem(SHEET_KEY, currentSheet);
+      updateSheetButtons();
+      syncNow(true);
+    }));
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    $("jumpToAiBtn").addEventListener("click", () => switchTab("ai"));
+    $("runAiFullBtn").addEventListener("click", () => requestAiAdvice(""));
+    $("askAiBtn").addEventListener("click", () => requestAiAdvice($("aiQuestionInput").value.trim()));
+    document.querySelectorAll(".quick-ai-prompt").forEach(btn => btn.addEventListener("click", () => {
+      const q = btn.dataset.prompt || "";
+      $("aiQuestionInput").value = q;
       requestAiAdvice(q);
-    });
+    }));
 
-    document.querySelectorAll(".quick-ai-prompt").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const q = btn.dataset.prompt || "";
-        document.getElementById("aiQuestionInput").value = q;
-        requestAiAdvice(q);
-      });
-    });
-
-    document.getElementById("saveGeminiKeyBtn").addEventListener("click", async () => {
-      const keyVal = document.getElementById("geminiKeyInput").value.trim();
-      const statusEl = document.getElementById("geminiKeyStatus");
-      if (!keyVal) {
-        statusEl.textContent = "Vui lòng dán Gemini API Key.";
-        return;
-      }
-      statusEl.textContent = "Đang lưu key vào Google Apps Script...";
+    $("saveGeminiKeyBtn").addEventListener("click", async () => {
+      const keyVal = $("geminiKeyInput").value.trim();
+      if (!keyVal) { $("geminiKeyStatus").textContent = "Vui lòng dán Gemini API Key."; return; }
+      $("geminiKeyStatus").textContent = "Đang lưu key...";
       try {
-        const res = await callAppsScriptJSONP(getActiveUrl(), {
-          action: "save_key",
-          key: keyVal
-        }, 15000);
+        const res = await callAppsScriptJSONP(getActiveUrl(), { action: "save_key", key: keyVal }, 15000);
         if (!res || res.ok === false) throw new Error(res?.error || "Lưu thất bại");
-        document.getElementById("geminiKeyInput").value = "";
-        statusEl.textContent = "✅ " + res.message;
+        $("geminiKeyInput").value = "";
+        $("geminiKeyStatus").textContent = "Đã lưu: " + res.message;
         syncNow(false);
-      } catch (err) {
-        statusEl.textContent = "❌ " + err.message;
-      }
+      } catch (err) { $("geminiKeyStatus").textContent = "Lỗi: " + err.message; }
     });
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.className = b.dataset.filter === currentFilter
-            ? "filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white shrink-0 shadow-sm"
-            : "filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold liquid-pill shrink-0";
-        });
-        if (latestData) renderTransactions(latestData.transactions || []);
+    document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.className = b.dataset.filter === currentFilter
+          ? "filter-btn py-1.5 rounded-full text-xs font-bold bg-[#0ea5e9] text-white"
+          : "filter-btn py-1.5 rounded-full text-xs font-semibold muted-text";
       });
-    });
+      if (latestData) renderTransactions(latestData.transactions || []);
+    }));
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
+    $("searchInput").addEventListener("input", (e) => {
       searchKeyword = e.target.value || "";
       if (latestData) renderTransactions(latestData.transactions || []);
     });
-
-    document.getElementById("refreshBtn").addEventListener("click", () => syncNow(false));
-    document.getElementById("saveUrlBtn").addEventListener("click", () => {
-      const val = apiUrlInput.value.trim();
-      localStorage.setItem(URL_KEY, val);
-      syncNow(false);
-      restartTimer();
-    });
-    document.getElementById("resetDefaultUrlBtn").addEventListener("click", () => {
-      localStorage.removeItem(URL_KEY);
-      apiUrlInput.value = DEFAULT_EXEC_URL;
-      syncNow(false);
-      restartTimer();
-    });
-    document.getElementById("intervalSelect").addEventListener("change", restartTimer);
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      applyTheme(!document.body.classList.contains("dark-mode"));
-    });
+    $("refreshBtn").addEventListener("click", () => syncNow(false));
+    $("saveUrlBtn").addEventListener("click", () => { localStorage.setItem(URL_KEY, apiUrlInput.value.trim()); syncNow(false); restartTimer(); });
+    $("resetDefaultUrlBtn").addEventListener("click", () => { localStorage.removeItem(URL_KEY); apiUrlInput.value = DEFAULT_EXEC_URL; syncNow(false); restartTimer(); });
+    $("intervalSelect").addEventListener("change", restartTimer);
+    $("btnLight").addEventListener("click", () => applyTheme("light"));
+    $("btnDark").addEventListener("click", () => applyTheme("dark"));
 
     try {
       const savedAi = JSON.parse(localStorage.getItem(AI_CACHE_KEY) || "null");
-      if (savedAi && savedAi.html) {
-        document.getElementById("aiResultBox").innerHTML = savedAi.html;
-        document.getElementById("aiTimestamp").textContent = `Bản lưu lúc ${savedAi.ts}`;
-      }
-    } catch (e) {}
+      if (savedAi?.html) { $("aiResultBox").innerHTML = savedAi.html; $("aiTimestamp").textContent = `Bản lưu lúc ${savedAi.ts}`; }
+    } catch (_) {}
 
     apiUrlInput.value = getActiveUrl();
-    if (!localStorage.getItem(URL_KEY)) {
-      localStorage.setItem(URL_KEY, DEFAULT_EXEC_URL);
-    }
-    if (localStorage.getItem(THEME_KEY) === "1") applyTheme(true);
-    updateSheetButtons();
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
     syncNow(true);
     restartTimer();
   </script>
